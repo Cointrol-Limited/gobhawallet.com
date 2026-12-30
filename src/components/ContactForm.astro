@@ -1,6 +1,6 @@
 ---
 // Posts to the gateway's POST /contact (D26), which emails info@cointrol.co.uk and stores nothing.
-// The gateway isn't deployed yet; the form falls back to the mailto link when the post fails.
+// When that fails, the form keeps what was typed and points to the email address.
 import { product } from "../lib/site";
 interface Props { topics: string[]; enterprise?: boolean; id?: string }
 const { topics, enterprise = false, id = "contact" } = Astro.props;
@@ -24,18 +24,25 @@ const { topics, enterprise = false, id = "contact" } = Astro.props;
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const status = form.querySelector<HTMLElement>("[data-status]")!;
+      const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
       status.textContent = "Sending…";
+      button.disabled = true;
       try {
-        const res = await fetch(form.dataset.endpoint!, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(Object.fromEntries(new FormData(form))),
-        });
+        // Shared with the Gov, which loads it as a plain file, so it isn't bundled here.
+        const { Gateway } = await import(/* @vite-ignore */ new URL("/agents/gateway.js", location.origin).href);
+        const res: Response = await Gateway.contact(form.dataset.endpoint!, Object.fromEntries(new FormData(form)));
+        // A field to correct, or too many messages: the gateway says which.
+        if (res.status === 400 || res.status === 429) {
+          status.textContent = await res.text();
+          return;
+        }
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
         status.textContent = "Thanks, your message has been sent. We'll reply by email.";
       } catch {
         status.textContent = "The form isn't available right now. Please email us using the address below.";
+      } finally {
+        button.disabled = false;
       }
     });
   });

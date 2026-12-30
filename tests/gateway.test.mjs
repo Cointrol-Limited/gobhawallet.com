@@ -40,6 +40,19 @@ test("a refused proof is solved again once, not forever", async () => {
   assert.equal(always.calls.filter((c) => c.url.endsWith("/completions")).length, 2);
 });
 
+test("the contact form is sent to the gateway with a proof of work", async (t) => {
+  const { calls, scope } = site();
+  const real = globalThis.fetch;
+  globalThis.fetch = (url, init) => (url === "https://ai.gobhawallet.com/contact"
+    ? (calls.push({ url, init }), Promise.resolve(new Response(null, { status: 204 }))) : scope.fetch(url, init));
+  t.after(() => { globalThis.fetch = real; });
+  const res = await Gateway.contact("https://ai.gobhawallet.com/contact", { form: "help", message: "Hi" });
+  assert.equal(res.status, 204);
+  assert.deepEqual(calls.map((c) => c.url), [`${BASE}/challenge`, "https://ai.gobhawallet.com/contact"]);
+  assert.deepEqual(JSON.parse(calls[1].init.body), { form: "help", message: "Hi" });
+  assert.ok(proofOf(calls[1]));
+});
+
 test("other AI providers' requests are untouched", async () => {
   const { calls, scope } = site();
   const init = { headers: { Authorization: "Bearer visitor" } };

@@ -1,5 +1,6 @@
-// The page's side of Gobha's inference gateway (ai.gobhawallet.com): solves its proof of work and asks
-// whether site-funded chat is available. Requests to any other AI provider are left alone.
+// The page's side of Gobha's inference gateway (ai.gobhawallet.com): solves its proof of work,
+// asks whether site-funded chat is available and sends the contact form. Requests to any other AI
+// provider are left alone.
 
 export class Gateway {
   static BATCH = 256;
@@ -15,11 +16,18 @@ export class Gateway {
   static install(base, scope = globalThis) {
     const gateway = new Gateway(base, scope.fetch.bind(scope));
     const chat = `${gateway.base}/chat/completions`;
-    scope.fetch = (input, init) => (input === chat ? gateway.chat(chat, init) : gateway.fetch(input, init));
+    scope.fetch = (input, init) => (input === chat ? gateway.post(chat, init) : gateway.fetch(input, init));
     return gateway;
   }
 
-  async chat(url, init) {
+  /** Send the contact form's fields. The gateway emails them to us and keeps no copy. */
+  static contact(endpoint, fields) {
+    const gateway = new Gateway(new URL("/v1", endpoint).href, fetch.bind(globalThis));
+    return gateway.post(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(fields) });
+  }
+
+  /** Send a request with proof of work. */
+  async post(url, init) {
     const send = async () => this.fetch(url, { ...init, headers: { ...init.headers, "X-Gobha-Work": await this.work() } });
     const response = await send();
     // The gateway restarted, or the visitor's address changed: solve a new challenge, once.
