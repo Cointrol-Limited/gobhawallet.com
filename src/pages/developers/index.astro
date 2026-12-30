@@ -1,0 +1,97 @@
+---
+import Base from "../../layouts/Base.astro";
+import VerifyPanel from "../../islands/VerifyPanel.tsx";
+import { readFileSync } from "node:fs";
+import { explorerAddress, mainnets, networks } from "../../lib/site";
+const reg = JSON.parse(readFileSync(new URL("../../../public/contracts/index.json", import.meta.url), "utf8"));
+const base = reg.chains["8453"];
+const sameEverywhere = base.contracts.filter((c: any) => mainnets.every((m) => reg.chains[m.chainId].contracts.some((x: any) => x.name === c.name && x.address === c.address)));
+const perChain = mainnets.map((m) => ({ chain: m, list: reg.chains[m.chainId].contracts.filter((c: any) => !sameEverywhere.some((s: any) => s.address === c.address)) }));
+const roleText: Record<string, string> = { factory: "Creates accounts", vault: "Account implementation", gateway: "Takes payments for purchases", other: "", interface: "Interface" };
+const desc: Record<string, string> = {
+  Falcon512Verifier: "Checks Falcon-512 signatures", Falcon1024Verifier: "Checks Falcon-1024 signatures",
+  ZKNOX_F1600Helper: "Keccak-f1600 helper for the verifiers", ZKNOX_ShakeBatchHelper: "SHAKE helper for the verifiers",
+  Recoverable: "Recovery contract implementation (one clone per recovery set-up)",
+  QuantumAccountFactory512: "Creates Falcon-512 accounts", QuantumAccountFactory1024: "Creates Falcon-1024 accounts",
+  QuantumAccount512: "Falcon-512 account implementation (one clone per user)", QuantumAccount1024: "Falcon-1024 account implementation (one clone per user)",
+  TransactionPaymaster: "Pays gas for sponsored accounts", CointrolPaymentGateway: "Takes payments for purchases", EntryPoint: "ERC-4337 EntryPoint v0.8",
+};
+---
+<Base image="/images/photos/circuit-board-gold-traces.jpg" title="Gobha contract registry and ABIs for developers and agents" description="Every Gobha contract on every network: address, role, ABI download and explorer link, with example reads and a live check." breadcrumbs={[{ name: "Developers", href: "/developers/" }]}>
+  <div class="wrap">
+    <header class="page-head prose">
+      <h1>How can my app or agent read Gobha's contracts?</h1>
+      <p class="lede">Every Gobha contract is listed below with its address and ABI. The same list is published as JSON at <a href="/contracts/index.json"><code>/contracts/index.json</code></a>, so any program or AI agent can read Gobha accounts directly from the chain.</p>
+    </header>
+    <h2>The same on every network</h2>
+    <p class="prose">Deployed through the canonical CREATE2 deployer <code>{reg.deployer.address}</code>, so these addresses are identical on all seven networks.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Contract</th><th>What it does</th><th>Address</th><th>ABI</th></tr></thead>
+      <tbody>{sameEverywhere.map((c: any) => (
+        <tr><td><strong>{c.name}</strong></td><td>{desc[c.name] ?? roleText[c.role]}</td><td class="mono small"><button type="button" class="copy-addr" data-copy={c.address} title="Copy address">{c.address}</button></td><td><a href={c.abi}>JSON</a></td></tr>
+      ))}</tbody>
+    </table></div>
+    <h2>Per network</h2>
+    {perChain.map(({ chain, list }) => (
+      <>
+        <h3 id={chain.slug}>{chain.name} <span class="muted small">(chain ID {chain.chainId})</span></h3>
+        <div class="table-wrap"><table><tbody>{list.map((c: any) => (
+          <tr><td><strong>{c.name}</strong>{c.falconLevel && <> (Falcon-{c.falconLevel})</>}</td><td>{desc[c.name]}</td><td class="mono small"><a href={explorerAddress(chain.explorer, c.address)}>{c.address}</a></td><td><a href={c.abi}>JSON</a></td></tr>
+        ))}</tbody></table></div>
+      </>
+    ))}
+    <p class="small muted prose">{networks.paymasterNote} Each paymaster's per-transaction cap is <code>getMaxGasLimit()</code>, in wei, compared with the EntryPoint's <code>maxCost</code>.</p>
+    <h2>Interfaces</h2>
+    <p class="prose">Every Gobha account inherits <a href={base.interfaces[0].abi}>BaseAccount</a>, and every paymaster inherits <a href={base.interfaces[1].abi}>BasePaymaster</a> (eth-infinitism account-abstraction v0.8.0, GPL-3.0; ABI only).</p>
+    <h2>Finding a user's account</h2>
+    <ul class="prose">
+      <li>An account's <code>FACTORY()</code> returns the factory that created it; compare it with the factories above to know it's a Gobha account and its Falcon level.</li>
+      <li><code>getFalcon()</code> returns the verifier it uses; <code>getPublicKeyBytes()</code> returns the key in Gobha's raw format, not the standard 897- or 1,793-byte Falcon encoding: a 2-byte header (type byte, format version byte) followed by each coefficient as a big-endian 16-bit integer, so 1,026 bytes (Falcon-512) or 2,050 bytes (Falcon-1024).</li>
+      <li><code>getRecoverables()</code> lists its recovery contracts; each has <code>getThreshold()</code> and <code>getAddressCount()</code>.</li>
+    </ul>
+    <h2>Example reads</h2>
+    <pre class="card mono small" style="overflow-x:auto">{`# Is 0xACCOUNT a Gobha account on Base, and which factory made it?
+cast call 0xACCOUNT "FACTORY()(address)" --rpc-url https://base-rpc.publicnode.com
+
+# viem
+import { createPublicClient, http } from "viem";
+const abi = await (await fetch("https://www.gobhawallet.com${sameEverywhere.find((c: any) => c.name === "QuantumAccount1024")?.abi}")).json();
+const client = createPublicClient({ transport: http("https://base-rpc.publicnode.com") });
+await client.readContract({ address: "0xACCOUNT", abi, functionName: "getRecoverables" });`}</pre>
+    <h2>Check the contracts live</h2>
+    <VerifyPanel client:visible />
+    <h2>More</h2>
+    <ul class="prose">
+      <li><a href="/developers/share-format/">The Gobha share format</a> (QR codes and share files)</li>
+      <li><a href="/developers/erc-8313/">ERC-8313 Protocol Interaction Manifests</a></li>
+      <li><a href="/agents/agent-manifest.json">Agent manifest</a> for agentic websites</li>
+      <li>This website's source: <a href="https://github.com/Cointrol-Limited/gobhawallet.com">github.com/Cointrol-Limited/gobhawallet.com</a></li>
+    </ul>
+    <p class="small muted">Registry updated {reg.updated}.</p>
+    <p class="sr-only" aria-live="polite" id="copy-status"></p>
+  </div>
+</Base>
+<style>
+  .copy-addr { all: unset; cursor: pointer; color: var(--primary); text-decoration: underline; text-underline-offset: 0.15em; word-break: break-all; font: inherit; }
+  .copy-addr:hover { text-decoration-thickness: 2px; }
+  .copy-addr:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
+  .copy-addr.copied::after { content: " Copied"; font-family: system-ui, sans-serif; text-decoration: none; display: inline-block; margin-left: .4em; opacity: .8; }
+</style>
+<script>
+  const status = document.getElementById("copy-status");
+  document.querySelectorAll<HTMLButtonElement>(".copy-addr").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const addr = btn.dataset.copy ?? "";
+      try {
+        await navigator.clipboard.writeText(addr);
+      } catch {
+        const r = document.createRange(); r.selectNodeContents(btn);
+        const sel = getSelection(); sel?.removeAllRanges(); sel?.addRange(r);
+        document.execCommand("copy"); sel?.removeAllRanges();
+      }
+      btn.classList.add("copied");
+      if (status) status.textContent = `Copied ${addr}`;
+      setTimeout(() => btn.classList.remove("copied"), 1500);
+    });
+  });
+</script>

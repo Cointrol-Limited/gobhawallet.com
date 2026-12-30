@@ -1,0 +1,6 @@
+---
+// Visible marker for a claim to confirm before publishing (copy deck [CHECK]).
+interface Props { label?: string }
+const { label = "" } = Astro.props;
+---
+<mark class="todo" data-check-placeholder>[CHECK{label ? `: ${label}` : ""}]</mark>

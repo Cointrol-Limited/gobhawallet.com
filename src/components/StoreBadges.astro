@@ -1,0 +1,17 @@
+---
+// Store links using the official, unmodified Apple and Google badge artwork in public/badges/
+// (D20). Both badges are shown at the same height; widths follow each badge's own proportions.
+import { product } from "../lib/site";
+interface Props { compact?: boolean; showWeb?: boolean }
+const { compact = false, showWeb = false } = Astro.props;
+const s = product.stores;
+const cls = compact ? "badge compact" : "badge";
+const storeCls = compact ? "store-badge compact" : "store-badge";
+---
+<div class="badges">
+  {showWeb && s.webApp && <a class={cls} href={s.webApp}>Open the web app</a>}
+  {s.appStore.url
+    ? <a class={storeCls} href={s.appStore.url}><img src="/badges/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" /></a>
+    : <span class={storeCls} aria-disabled="true" title="App Store link to be added"><img src="/badges/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" /></span>}
+  <a class={storeCls} href={s.googlePlay.url}><img src="/badges/google-play-badge.svg" alt="Get it on Google Play" width="135" height="40" /></a>
+</div>

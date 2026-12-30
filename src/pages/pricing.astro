@@ -1,0 +1,123 @@
+---
+import Base from "../layouts/Base.astro";
+import Planned from "../components/Planned.astro";
+import { mainnets, product } from "../lib/site";
+import prices from "../data/prices.json";
+
+// Prices come from the payment gateway's catalogue and match the CointrolPaymentGateway contract
+// on Ethereum (scripts/fetch-prices.mjs). Nothing is typed in by hand.
+type Item = (typeof prices.items)[number];
+const singles = prices.items.filter((i) => i.kind === "single");
+const base = (n: string) => n.replace(/\s*\(Falcon-(512|1024)\)\s*$/, "");
+const fmt = (gbp: string | null | undefined) => (gbp == null ? "—" : `£${Number(gbp).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+
+function table(level: number, filter: (i: Item) => boolean, order: string[]) {
+  const rows: { label: string; cells: (string | null)[] }[] = [];
+  for (const name of order) {
+    const its = singles.filter((i) => filter(i) && base(i.name) === name && i.falconLevel === level);
+    if (!its.length) continue;
+    rows.push({ label: name, cells: mainnets.map((c) => its.find((i) => i.chainId === c.chainId)?.gbp ?? null) });
+  }
+  return rows;
+}
+const isAccount = (i: Item) => i.type === "account" && !i.name.startsWith("Upgrade");
+const accountOrder = ["Self-Serve Account", "Transaction Account + 5 Credits", "Transaction Account + 10 Credits", "Transaction Account + 25 Credits"];
+const isCredit = (i: Item) => i.type === "transactions" || i.name.startsWith("Upgrade");
+const creditOrder = ["5 Transaction Credits", "10 Transaction Credits", "25 Transaction Credits", "Upgrade to Self-Serve"];
+const levels = [512, 1024].map((level) => ({
+  level,
+  accounts: table(level, isAccount, accountOrder),
+  credits: table(level, isCredit, creditOrder),
+}));
+const bundles = prices.items.filter((i) => i.kind === "bundle");
+const chainName = (id: number) => mainnets.find((c) => c.chainId === id)?.name ?? String(id);
+const fetched = new Date(prices.fetched).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const offerLd = {
+  "@type": "OfferCatalog", name: "Gobha Wallet accounts and transaction credits",
+  itemListElement: singles.filter((i) => i.type === "account" && !i.name.startsWith("Upgrade")).map((i) => ({
+    "@type": "Offer", name: `${i.name}, ${chainName(i.chainId as number)}`, price: i.gbp, priceCurrency: "GBP",
+  })),
+};
+---
+<Base image="/images/photos/anvil-with-celtic-knotwork.jpg" title="Gobha Wallet pricing" description="The app is free. Pay once per account, by network and Falcon level, with or without sponsored transaction credits." breadcrumbs={[{ name: "Pricing", href: "/pricing/" }]} jsonLd={[offerLd]}>
+  <div class="wrap">
+    <header class="page-head prose">
+      <h1>What does Gobha cost?</h1>
+      <p class="lede">The app is free to download. You pay once for each account you create, by network and Falcon level. Prices are lowest on networks where fees are low.</p>
+    </header>
+    <div class="prose">
+      <h2>Two kinds of account</h2>
+      <ul>
+        <li><strong>Transaction account:</strong> comes with transaction credits, so Cointrol pays the network fee for each transaction, up to a <a href="/features/gas-sponsorship/">cap per network</a>. Buy more credits when you run low.</li>
+        <li><strong>Self-serve account:</strong> you pay network fees yourself from the coin in your account, with no credits to track. A transaction account can be upgraded to self-serve later and self-serve accounts can still elect to use transaction credits</li>
+      </ul>
+    </div>
+
+    <h2>Accounts</h2>
+    {levels.map((l) => (
+      <>
+        <h3>Falcon-{l.level}</h3>
+        <div class="table-wrap">
+          <table class="price-grid" style={`--chains: ${mainnets.length}`}>
+            <colgroup><col class="label-col" />{mainnets.map(() => <col />)}</colgroup>
+            <thead><tr><th>Account</th>{mainnets.map((c) => <th>{c.name}</th>)}</tr></thead>
+            <tbody>{l.accounts.map((r) => <tr><th scope="row">{r.label}</th>{r.cells.map((v) => <td>{fmt(v)}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      </>
+    ))}
+
+    <h2>Transaction credits</h2>
+    <p class="prose">Top-ups for an existing transaction account on the same network and Falcon level.</p>
+    {levels.map((l) => (
+      <>
+        <h3>Falcon-{l.level}</h3>
+        <div class="table-wrap">
+          <table class="price-grid" style={`--chains: ${mainnets.length}`}>
+            <colgroup><col class="label-col" />{mainnets.map(() => <col />)}</colgroup>
+            <thead><tr><th>Credits</th>{mainnets.map((c) => <th>{c.name}</th>)}</tr></thead>
+            <tbody>{l.credits.map((r) => <tr><th scope="row">{r.label}</th>{r.cells.map((v) => <td>{fmt(v)}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      </>
+    ))}
+
+    <h2>Bundles: one account on each network</h2>
+    <p class="prose">One purchase gives you an account on every network listed, all at the same Falcon level, each with its own credits.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Bundle</th><th>Networks</th><th>Price</th></tr></thead>
+        <tbody>{bundles.map((b) => <tr><td>{b.name}</td><td class="small">{(b.chains ?? []).map(chainName).join(", ")}</td><td>{fmt(b.gbp)}</td></tr>)}</tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2>Paymasters</h2>
+      <p>Family/Team (5), Large Family/Team (10), Extended Family/Team (25), Community (100), Extended Community (1000) and Enterprise (unlimited) paymasters, which pay network fees for the accounts you choose. <Planned /></p>
+      <p><strong>Enterprise:</strong> volume pricing. <a href="/enterprise/#contact">Contact us</a>.</p>
+
+      <h2>Paying and refunds</h2>
+      <p>Buy on the app's Purchase page and pay by card, bank transfer or crypto. Each purchase is an <strong>entitlement</strong> that you use to create an account; you can also share an unused one to another of your devices. <a href="/download/">How setting up works →</a></p>
+      <div class="notice"><strong>Refunds.</strong> {product.payments.refunds} Read the <a href={product.legal.terms}>Terms and Conditions (on cointrol.co) ↗</a> before you buy.</div>
+      <p class="small muted">Prices in pounds sterling as of {fetched}. The app shows the price in the currency you pay with. Every price is also published on-chain by the CointrolPaymentGateway contract on Ethereum (<code>getProductList()</code>), so you or an AI agent can check it: see <a href="/developers/">Developers</a>, or ask the Gov.</p>
+      <h2 id="crypto">Paying with crypto</h2>
+      <p><strong>Don't send coins straight to the contract address.</strong> A plain transfer isn't matched to your order and may be lost. Pay only by calling the contract with your order's details. If that's new to you, pay by card or bank transfer.</p>
+      <p>Crypto payments are taken on Ethereum only, in ETH, USDC or USDT, whichever network your account will be on.</p>
+      <ol>
+        <li>On the app's Purchase page, add products to an order, choose Crypto and the coin, and place the order.</li>
+        <li>The app shows the contract address, exact total, <code>orders</code> and <code>paymentReference</code>. Copy them exactly.</li>
+        <li>For a token such as USDC, approve the contract to spend the exact total, from the wallet you'll pay with.</li>
+        <li>From that wallet, call <code>payToken</code> (or <code>pay</code> for ETH) with those details, for example on the block explorer's Write Contract tab. You pay the network fee.</li>
+        <li>In the app, tap Check Status until the purchase shows as paid.</li>
+      </ol>
+    </div>
+  </div>
+</Base>
+
+<style>
+  /* Fixed layout: label column set, every network column the same width, prices centred. */
+  .price-grid { table-layout: fixed; min-width: calc(15rem + var(--chains) * 6.5rem); }
+  .price-grid .label-col { width: 15rem; }
+  .price-grid thead th:not(:first-child), .price-grid td { text-align: center; vertical-align: middle; }
+  .price-grid td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+</style>

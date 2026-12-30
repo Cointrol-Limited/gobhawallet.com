@@ -1,0 +1,38 @@
+---
+import { product } from "../lib/site";
+import Owner from "./Owner.astro";
+interface Props { detailed?: boolean }
+const { detailed = false } = Astro.props;
+const blurbs: Record<string, string> = {
+  Discord: "ask questions and meet other users. Our team will never message you first.",
+  Substack: "articles on post-quantum security, account abstraction and stablecoin payments.",
+  Medium: "articles on post-quantum security, account abstraction and stablecoin payments.",
+  X: "news and announcements.",
+  LinkedIn: "news and announcements.",
+  GitHub: "our open-source code, including this website.",
+  YouTube: "tutorials and demonstrations.",
+  Facebook: "news and updates.",
+};
+// YouTube is hidden until the first videos are published; remove it from this list to show the link.
+const hidden: string[] = ["YouTube"];
+const social = product.social.filter((s) => !hidden.includes(s.name));
+---
+{detailed ? (
+  <section aria-labelledby="social-h">
+    <h2 id="social-h">Talk to us and follow along</h2>
+    <ul>
+      {social.map((s) => (
+        <li>
+          <strong>{s.url ? <a href={s.url} rel="me">{s.name}</a> : s.name}</strong>: {blurbs[s.name]}
+          {!s.url && <> <Owner label={`${s.name} URL`} /></>}
+        </li>
+      ))}
+    </ul>
+  </section>
+) : (
+  <ul class="socials" aria-label="Gobha on social media">
+    {social.map((s) => (
+      <li>{s.url ? <a href={s.url} rel="me" aria-label={`Gobha on ${s.name}`}>{s.name}</a> : <span title="Link to be added">{s.name}</span>}</li>
+    ))}
+  </ul>
+)}

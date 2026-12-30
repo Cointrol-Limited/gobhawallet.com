@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2530" height="2530" viewBox="0 0 2529.822128 2529.822128" preserveAspectRatio="none">
+<title>Gobha Dark tartan – pleated, on the bias (rotated -161.565 degrees)</title>
+<desc>Generated from pleated-dark.svg: the same cloth rotated by atan(3) plus a further 90 degrees counterclockwise, which tiles seamlessly on a square of side 800 x sqrt(10).</desc>
+<defs>
+  <pattern id="twill" patternUnits="userSpaceOnUse" width="8" height="8"><rect x="0" y="0" width="2" height="2" fill="white"/><rect x="2" y="0" width="2" height="2" fill="white"/><rect x="0" y="2" width="2" height="2" fill="white"/><rect x="6" y="2" width="2" height="2" fill="white"/><rect x="4" y="4" width="2" height="2" fill="white"/><rect x="6" y="4" width="2" height="2" fill="white"/><rect x="2" y="6" width="2" height="2" fill="white"/><rect x="4" y="6" width="2" height="2" fill="white"/></pattern>
+  <mask id="warpMask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="800" height="800"><rect width="800" height="800" fill="url(#twill)"/></mask>
+  <pattern id="threadTexture" patternUnits="userSpaceOnUse" width="8" height="8">
+    <path d="M-8 8L8 -8 M-4 12L12 -4 M0 16L16 0" stroke="#F8F8F5" stroke-opacity=".075" stroke-width=".8" fill="none"/>
+    <path d="M-6 8L10 -8 M-2 12L14 -4 M2 16L18 0" stroke="#1A1A1A" stroke-opacity=".10" stroke-width=".8" fill="none"/>
+  </pattern>
+  <pattern id="sett" patternUnits="userSpaceOnUse" width="800" height="800">
+    <g id="weft"><rect x="0" y="0" width="800" height="2" fill="#F8F8F5"/>
+<rect x="0" y="2" width="800" height="80" fill="#1A1A1A"/>
+<rect x="0" y="82" width="800" height="24" fill="#CBA135"/>
+<rect x="0" y="106" width="800" height="16" fill="#1A1A1A"/>
+<rect x="0" y="122" width="800" height="24" fill="#CBA135"/>
+<rect x="0" y="146" width="800" height="76" fill="#1A1A1A"/>
+<rect x="0" y="222" width="800" height="14" fill="#3BAF75"/>
+<rect x="0" y="236" width="800" height="12" fill="#1A1A1A"/>
+<rect x="0" y="248" width="800" height="14" fill="#3BAF75"/>
+<rect x="0" y="262" width="800" height="74" fill="#1A1A1A"/>
+<rect x="0" y="336" width="800" height="62" fill="#3E3E3E"/>
+<rect x="0" y="398" width="800" height="2" fill="#F8F8F5"/>
+<rect x="0" y="400" width="800" height="2" fill="#F8F8F5"/>
+<rect x="0" y="402" width="800" height="62" fill="#3E3E3E"/>
+<rect x="0" y="464" width="800" height="74" fill="#1A1A1A"/>
+<rect x="0" y="538" width="800" height="14" fill="#3BAF75"/>
+<rect x="0" y="552" width="800" height="12" fill="#1A1A1A"/>
+<rect x="0" y="564" width="800" height="14" fill="#3BAF75"/>
+<rect x="0" y="578" width="800" height="76" fill="#1A1A1A"/>
+<rect x="0" y="654" width="800" height="24" fill="#CBA135"/>
+<rect x="0" y="678" width="800" height="16" fill="#1A1A1A"/>
+<rect x="0" y="694" width="800" height="24" fill="#CBA135"/>
+<rect x="0" y="718" width="800" height="80" fill="#1A1A1A"/>
+<rect x="0" y="798" width="800" height="2" fill="#F8F8F5"/></g>
+    <g id="warp" mask="url(#warpMask)"><rect x="0" y="0" width="2" height="800" fill="#F8F8F5"/>
+<rect x="2" y="0" width="80" height="800" fill="#1A1A1A"/>
+<rect x="82" y="0" width="24" height="800" fill="#CBA135"/>
+<rect x="106" y="0" width="16" height="800" fill="#1A1A1A"/>
+<rect x="122" y="0" width="24" height="800" fill="#CBA135"/>
+<rect x="146" y="0" width="76" height="800" fill="#1A1A1A"/>
+<rect x="222" y="0" width="14" height="800" fill="#3BAF75"/>
+<rect x="236" y="0" width="12" height="800" fill="#1A1A1A"/>
+<rect x="248" y="0" width="14" height="800" fill="#3BAF75"/>
+<rect x="262" y="0" width="74" height="800" fill="#1A1A1A"/>
+<rect x="336" y="0" width="62" height="800" fill="#3E3E3E"/>
+<rect x="398" y="0" width="2" height="800" fill="#F8F8F5"/>
+<rect x="400" y="0" width="2" height="800" fill="#F8F8F5"/>
+<rect x="402" y="0" width="62" height="800" fill="#3E3E3E"/>
+<rect x="464" y="0" width="74" height="800" fill="#1A1A1A"/>
+<rect x="538" y="0" width="14" height="800" fill="#3BAF75"/>
+<rect x="552" y="0" width="12" height="800" fill="#1A1A1A"/>
+<rect x="564" y="0" width="14" height="800" fill="#3BAF75"/>
+<rect x="578" y="0" width="76" height="800" fill="#1A1A1A"/>
+<rect x="654" y="0" width="24" height="800" fill="#CBA135"/>
+<rect x="678" y="0" width="16" height="800" fill="#1A1A1A"/>
+<rect x="694" y="0" width="24" height="800" fill="#CBA135"/>
+<rect x="718" y="0" width="80" height="800" fill="#1A1A1A"/>
+<rect x="798" y="0" width="2" height="800" fill="#F8F8F5"/></g>
+    <rect width="800" height="800" fill="url(#threadTexture)"/>
+  </pattern>
+<linearGradient id="pleatShade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000000" stop-opacity="0.48"/><stop offset="0.025" stop-color="#000000" stop-opacity="0.3"/><stop offset="0.085" stop-color="#000000" stop-opacity="0.07"/><stop offset="0.2" stop-color="#F8F8F5" stop-opacity="0.055"/><stop offset="0.54" stop-color="#F8F8F5" stop-opacity="0"/><stop offset="0.68" stop-color="#F8F8F5" stop-opacity="0.055"/><stop offset="0.775" stop-color="#F8F8F5" stop-opacity="0.14"/><stop offset="0.79" stop-color="#1A1A1A" stop-opacity="0.66"/><stop offset="0.87" stop-color="#1A1A1A" stop-opacity="0.47"/><stop offset="0.95" stop-color="#1A1A1A" stop-opacity="0.39"/><stop offset="1" stop-color="#1A1A1A" stop-opacity="0.48"/></linearGradient>
+<pattern id="biasTile" patternUnits="userSpaceOnUse" width="800" height="800" patternTransform="rotate(-161.565051177078)">
+
+
+
+<g transform="translate(0.000000000 0) scale(1.128571429 1) translate(-0.000000000 0)"><rect x="0.000000000" width="46.666666667" height="800" fill="url(#sett)"/></g><g transform="translate(52.666666667 0) scale(0.700000000 1) translate(-46.666666667 0)"><rect x="46.666666667" width="20.000000000" height="800" fill="url(#sett)"/></g><rect x="0.000000000" width="66.666666667" height="800" fill="url(#pleatShade)"/><g transform="translate(66.666666667 0) scale(1.128571429 1) translate(-66.666666667 0)"><rect x="66.666666667" width="46.666666667" height="800" fill="url(#sett)"/></g><g transform="translate(119.333333333 0) scale(0.700000000 1) translate(-113.333333333 0)"><rect x="113.333333333" width="20.000000000" height="800" fill="url(#sett)"/></g><rect x="66.666666667" width="66.666666667" height="800" fill="url(#pleatShade)"/><g transform="translate(133.333333333 0) scale(1.128571429 1) translate(-133.333333333 0)"><rect x="133.333333333" width="46.666666667" height="800" fill="url(#sett)"/></g><g transform="translate(186.000000000 0) scale(0.700000000 1) translate(-180.000000000 0)"><rect x="180.000000000" width="20.000000000" height="800" fill="url(#sett)"/></g><rect x="133.333333333" width="66.666666667" height="800" fill="url(#pleatShade)"/><g transform="translate(200.000000000 0) scale(1.128571429 1) translate(-200.000000000 0)"><rect x="200.000000000" width="46.666666667" height="800" fill="url(#sett)"/></g><g transform="translate(252.666666667 0) scale(0.700000000 1) translate(-246.666666667 0)"><rect x="246.666666667" width="20.000000000" height="800" fill="url(#sett)"/></g><rect x="200.000000000" width="66.666666667" height="800" fill="url(#pleatShade)"/><g transform="translate(266.666666667 0) scale(1.128571429 1) translate(-266.666666667 0)"><rect x="266.666666667" width="46.666666667" height="800" fill="url(#sett)"/></g><g transform="translate(319.333333333 0) scale(0.700000000 1) translate(-313.333333333 0)"><rect x="313.333333333" width="20.000000000" height="800" fill="url(#sett)"/></g><rect x="266.666666667" width="66.666666667" height="800" fill="url(#pleatShade)"/><g transform="translate(333.333333333 0) scale(1.128571429 1) translate(-333.333333333 0)"><rect x="333.333333333" width="46.666666667" height="800" fill="url(#sett)"/></g><g transform="translate(386.000000000 0) scale(0.700000000 1) translate(-380.000000000 0)"><rect x="380.000000000" width="20.000000000" height="800" fill="url(#sett)"/></g><rect x="333.333333333" width="66.666666667" height="800" fill="url(#pleatShade)"/><g transform="translate(400.000000000 0) scale(1.128571429 1) translate(-400.000000000 0)"><rect x="400.000000000" width="46.666666667" height="800" fill="url(#sett)"/></g><g transform="translate(452.666666667 0) scale(0.700000000 1) translate(-446.666666667 0)"><rect x="446.666666667" width="20.000000000" height="800" fill="url(#sett)"/></g><rect x="400.000000000" width="66.666666667" height="800" fill="url(#pleatShade)"/><g transform="translate(466.666666667 0) scale(1.128571429 1) translate(-466.666666667 0)"><rect x="466.666666667" width="46.666666667" height="800" fill="url(#sett)"/></g><g transform="translate(519.333333333 0) scale(0.700000000 1) translate(-513.333333333 0)"><rect x="513.333333333" width="20.000000000" height="800" fill="url(#sett)"/></g><rect x="466.666666667" width="66.666666667" height="800" fill="url(#pleatShade)"/><g transform="translate(533.333333333 0) scale(1.128571429 1) translate(-533.333333333 0)"><rect x="533.333333333" width="46.666666667" height="800" fill="url(#sett)"/></g><g transform="translate(586.000000000 0) scale(0.700000000 1) translate(-580.000000000 0)"><rect x="580.000000000" width="20.000000000" height="800" fill="url(#sett)"/></g><rect x="533.333333333" width="66.666666667" height="800" fill="url(#pleatShade)"/><g transform="translate(600.000000000 0) scale(1.128571429 1) translate(-600.000000000 0)"><rect x="600.000000000" width="46.666666667" height="800" fill="url(#sett)"/></g><g transform="translate(652.666666667 0) scale(0.700000000 1) translate(-646.666666667 0)"><rect x="646.666666667" width="20.000000000" height="800" fill="url(#sett)"/></g><rect x="600.000000000" width="66.666666667" height="800" fill="url(#pleatShade)"/><g transform="translate(666.666666667 0) scale(1.128571429 1) translate(-666.666666667 0)"><rect x="666.666666667" width="46.666666667" height="800" fill="url(#sett)"/></g><g transform="translate(719.333333333 0) scale(0.700000000 1) translate(-713.333333333 0)"><rect x="713.333333333" width="20.000000000" height="800" fill="url(#sett)"/></g><rect x="666.666666667" width="66.666666667" height="800" fill="url(#pleatShade)"/><g transform="translate(733.333333333 0) scale(1.128571429 1) translate(-733.333333333 0)"><rect x="733.333333333" width="46.666666667" height="800" fill="url(#sett)"/></g><g transform="translate(786.000000000 0) scale(0.700000000 1) translate(-780.000000000 0)"><rect x="780.000000000" width="20.000000000" height="800" fill="url(#sett)"/></g><rect x="733.333333333" width="66.666666667" height="800" fill="url(#pleatShade)"/>
+</pattern>
+</defs>
+<rect x="-4" y="-4" width="2537.822128" height="2537.822128" fill="url(#biasTile)" shape-rendering="crispEdges"/>
+</svg>

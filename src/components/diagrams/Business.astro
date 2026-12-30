@@ -1,0 +1,30 @@
+---
+import Defs from "./Defs.astro";
+const W = 760, H = 330;
+const main = { x: W / 2, y: 52, w: 340, h: 68 };
+const spenders = ["Manager's desktop", "Manager's phone", "Staff phone", "Shop tablet"];
+const bw = 168, bh = 66, gap = (W - 40 - spenders.length * bw) / (spenders.length - 1);
+const boxes = spenders.map((label, i) => ({ label, x: 20 + i * (bw + gap), y: 210 }));
+---
+<figure class="diagram">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="bz-t bz-d">
+    <title id="bz-t">A five-device business set-up</title>
+    <desc id="bz-d">The office desktop holds the Falcon-1024 receiving account. It gives allowances to four Falcon-512 spending accounts: the manager's desktop, the manager's phone, a staff phone and the shop tablet. Any three of the five devices together can recover any one of them.</desc>
+    <Defs />
+    {boxes.map((b) => <path class="edge" d={`M${main.x} ${main.y + main.h / 2 + 2} L${b.x + bw / 2} ${b.y - 6}`} />)}
+    <rect class="node main" x={main.x - main.w / 2} y={main.y - main.h / 2} width={main.w} height={main.h} rx="10" />
+    <text x={main.x} y={main.y - 4} text-anchor="middle" font-weight="700">Office desktop</text>
+    <text x={main.x} y={main.y + 18} text-anchor="middle" font-size="13">Falcon-1024 · receives payments, sets allowances</text>
+    <rect class="label-pill" x={main.x - 70} y="132" width="140" height="26" rx="13" />
+    <text x={main.x} y="150" text-anchor="middle" font-size="13">token allowances</text>
+    {boxes.map((b) => (
+      <g>
+        <rect class="node" x={b.x} y={b.y} width={bw} height={bh} rx="10" />
+        <text x={b.x + bw / 2} y={b.y + 28} text-anchor="middle" font-weight="600" font-size="15">{b.label}</text>
+        <text x={b.x + bw / 2} y={b.y + 49} text-anchor="middle" font-size="13">Falcon-512 · spends</text>
+      </g>
+    ))}
+    <text x={W / 2} y={H - 14} text-anchor="middle" font-size="13">Recovery: any 3 of the 5 devices together can recover any one of them</text>
+  </svg>
+  <figcaption>One account holds the funds; the others spend within allowances it sets and can change at any time.</figcaption>
+</figure>

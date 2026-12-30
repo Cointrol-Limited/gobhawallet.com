@@ -1,0 +1,190 @@
+---
+import "../styles/global.css";
+import "../styles/materials.css";
+import { product, nav, organizationLd, appLd } from "../lib/site";
+import SocialLinks from "../components/SocialLinks.astro";
+import StoreBadges from "../components/StoreBadges.astro";
+import Owner from "../components/Owner.astro";
+import GovModal from "../components/GovModal.astro";
+import SearchBox from "../islands/SearchBox.tsx";
+
+interface Crumb { name: string; href: string }
+interface Props {
+  title: string;
+  description: string;
+  breadcrumbs?: Crumb[];
+  jsonLd?: object[];
+  noindex?: boolean;
+  ogType?: string;
+  /** Hero photo for this page, e.g. "/images/photos/anvil-with-celtic-knotwork.jpg". */
+  image?: string;
+}
+const { title, description, breadcrumbs = [], jsonLd = [], noindex = false, ogType = "website", image } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, product.siteUrl).href;
+const graph = [
+  organizationLd(),
+  appLd(),
+  ...(breadcrumbs.length
+    ? [{
+        "@type": "BreadcrumbList",
+        itemListElement: [{ name: "Home", href: "/" }, ...breadcrumbs].map((c, i) => ({
+          "@type": "ListItem", position: i + 1, name: c.name, item: new URL(c.href, product.siteUrl).href,
+        })),
+      }]
+    : []),
+  ...jsonLd,
+];
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+const l = product.legal;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Gobha Wallet" />
+    <meta property="og:image" content={`${product.siteUrl}${image ?? "/icon-512.png"}`} />
+    <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+    <meta name="theme-color" content="#1A1A1A" />
+    {product.stores.appStore.id && <meta name="apple-itunes-app" content={`app-id=${product.stores.appStore.id}`} />}
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/json" href="/contracts/index.json" title="Gobha contract registry" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>
+      try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+    </script>
+    <link rel="stylesheet" href="/agents/gov.css" />
+    <script type="module" src="/agents/gov.js" is:inline></script>
+    <slot name="head" />
+    <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Gobha Wallet home">
+          <img src="/images/gobha-logo-96.png" alt="" width="36" height="36" />
+          <span>Gobha Wallet</span>
+        </a>
+        <button class="icon-btn menu-toggle" aria-expanded="false" aria-controls="site-nav" id="menu-toggle">Menu</button>
+        <nav class="nav" id="site-nav" aria-label="Main">
+          {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>{n.label}</a>)}
+        </nav>
+        <div class="header-tools">
+          <div class="store-compact"><a class="btn" href="/download/" style="padding:0.4em 0.9em">Download</a></div>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme">◐</button>
+        </div>
+      </div>
+    </header>
+    <div class="search-row" data-pagefind-ignore>
+      <div class="wrap">
+        <SearchBox client:idle />
+      </div>
+    </div>
+
+    {breadcrumbs.length > 0 && (
+      <nav class="wrap breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>{breadcrumbs.map((c, i) => (
+          <> › {i === breadcrumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}</>
+        ))}
+      </nav>
+    )}
+
+    <main id="main" data-pagefind-body={noindex ? undefined : ""} style={image ? `--hero-img: url(${image})` : undefined}>
+      <slot />
+    </main>
+
+    <footer class="site-footer" data-pagefind-ignore>
+      <div class="wrap">
+        <p><strong>Gobha Wallet</strong><br />{product.tagline}</p>
+        <div class="footer-grid">
+          <div>
+            <h2>Product</h2>
+            <ul>
+              <li><a href="/individuals/">Individuals</a></li>
+              <li><a href="/business/">Small business</a></li>
+              <li><a href="/enterprise/">Enterprise</a></li>
+              <li><a href="/pricing/">Pricing</a></li>
+              <li><a href="/download/">Download</a></li>
+              <li><a href="/networks/">Networks</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Learn</h2>
+            <ul>
+              <li><a href="/learn/what-owning-a-wallet-means/">What owning a wallet means</a></li>
+              <li><a href="/learn/choosing-a-network/">Choosing a network</a></li>
+              <li><a href="/learn/avoiding-scams/">Avoiding scams</a></li>
+              <li><a href="/post-quantum-wallet/">Post-quantum signatures</a></li>
+              <li><a href="/learn/glossary/">Glossary</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Company</h2>
+            <ul>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/news/">News</a></li>
+              <li><a href="/help/">Help and contact</a></li>
+              <li><a href="/security/">Security</a></li>
+              <li><a href="/developers/">Developers</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Legal (on cointrol.co ↗)</h2>
+            <ul>
+              <li><a href={l.terms}>Terms and Conditions ↗</a></li>
+              <li><a href={l.privacy}>Privacy Policy ↗</a></li>
+              <li><a href={l.risk}>Risk Disclosure ↗</a></li>
+              <li><a href={l.nonCustodial}>Non-Custodial Disclosure ↗</a></li>
+            </ul>
+          </div>
+        </div>
+        <p><strong>Follow us:</strong></p>
+        <SocialLinks />
+        <StoreBadges compact />
+        {product.whiteLabel.live && product.whiteLabel.url && (
+          <p>Want your own branded wallet? <a href={product.whiteLabel.url}><strong>Cointrol white label →</strong></a></p>
+        )}
+        <p class="fineprint">
+          {product.company.name}, registered in {product.company.jurisdiction}, company number {product.company.number}.
+          Registered office: {product.company.registeredOffice ?? <Owner label="address" />}.<br />
+          Information on this site is not financial advice. Crypto payments are final and can't be reversed.
+        </p>
+        <p class="fineprint">
+          Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a
+          service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.
+        </p>
+      </div>
+    </footer>
+
+    <GovModal />
+
+    <script is:inline>
+      (function () {
+        var b = document.getElementById("theme-toggle");
+        b && b.addEventListener("click", function () {
+          var root = document.documentElement;
+          var dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          root.dataset.theme = dark ? "light" : "dark";
+          try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+        });
+        var m = document.getElementById("menu-toggle"), n = document.getElementById("site-nav");
+        m && m.addEventListener("click", function () {
+          var open = n.classList.toggle("open"); m.setAttribute("aria-expanded", String(open));
+        });
+      })();
+    </script>
+  </body>
+</html>

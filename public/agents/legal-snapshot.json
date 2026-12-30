@@ -1,0 +1,234 @@
+{
+ "fetched": "2026-12-03",
+ "source": "cointrol.co",
+ "pages": [
+  {
+   "title": "Terms and Conditions",
+   "url": "https://cointrol.co/terms-and-conditions",
+   "lastUpdated": "2026-12-02",
+   "hash": "775fad0f013921505e4ebc2ec64d3e1ee06462fb148020dc57df64810b8068ff",
+   "sections": [
+    {
+     "heading": "1. Introduction",
+     "text": "1.1 These Terms and Conditions (“Terms”) govern your use of the Cointrol platform, applications, APIs, smart contracts, websites, and related services (collectively, the “Services”) operated by Cointrol Limited (“Cointrol”, “we”, “us”, or “our”). \n 1.2 By accessing or using the Services, you agree to be bound by these Terms. \n 1.3 If you do not agree, you must not use the Services. \n 1.4 Anywhere in these terms that references ether or ETH shall be understood to mean the native cryptocurrency of a blockchain used to pay transaction fees on that network. Anywhere in these terms that references Ethereum shall be understood to also apply to other supported blockchain networks."
+    },
+    {
+     "heading": "2. Non-Custodial Nature of the Services",
+     "text": "2.1 Cointrol provides non-custodial wallet and transaction infrastructure. \n We do not: \n hold customer funds \n control private keys, \n initiate transactions on your behalf without cryptographic authorisation,\n act as trustee, custodian, or fiduciary.\n 2.2 You retain sole control of: \n private keys\n recovery material\n transaction approvals\n digital assets\n 2.3 You acknowledge that loss of keys or credentials may result in permanent loss of access to assets."
+    },
+    {
+     "heading": "3. Blockchain Risks and Irreversibility",
+     "text": "3.1 You acknowledge that: \n blockchain transactions are irreversible;\n confirmation times depend on external networks;\n smart contracts may behave unexpectedly;\n congestion, forks, validator failures, or chain reorganisations may occur.\n 3.2 Cointrol does not guarantee: \n transaction finality,\n confirmation speed,\n network availability,\n asset recovery.\n 3.3 Use of blockchain technology is at your own risk."
+    },
+    {
+     "heading": "4. Transaction Credits",
+     "text": "4.1 A “transaction credit” purchased or allocated through the Service represents a prepaid entitlement to gas sponsorship up to a specified value denominated in Ether (ETH) at the time of purchase, and is not an unconditional entitlement to a fixed number of blockchain transactions regardless of network conditions. \n 4.2 The current ETH value represented by each transaction credit, and the maximum gas sponsorship available per transaction, will be published within the Service and updated from time to time. Adjustments to these figures for future purchases do not affect the ETH value of transaction credits already held by a user at the time of the change."
+    },
+    {
+     "heading": "5. Extraordinary Network Conditions",
+     "text": "5.1 Under normal operating conditions, Cointrol may adjust transaction pricing or sponsored gas limits for future purchases of transaction credits, while honouring the ETH value of transaction credits already held by existing users. \n 5.2 Where sustained and extraordinary increases in Ethereum network transaction fees, measured against the 7-day average base fee, persist over a continuous period of no less than 2 days with no reasonable indication of imminent reversal, and such increases would render continued sponsorship of transactions on the existing credit basis commercially impracticable, Cointrol may make a proportionate adjustment to: \n the quantity of gas sponsorship each existing transaction credit provides; and \n the corresponding maximum gas sponsorship available per transaction (increased in proportion to any reduction under (a), so that a full transaction remains sponsorable). \n 5.3 Any adjustment made under Clause 5.2 will: (a) be no greater than is reasonably necessary to reflect the sustained increase in network fees against the benchmark in Clause 5.2; (b) be applied consistently and proportionately across all affected users; (c) be reversed, restoring credits to their prior value, if network fees subsequently return to sustainable levels for a continuous period of 7 days; and (d) never be applied retrospectively to reduce the ETH value of a transaction credit by more than the proportionate increase in network fees that gave rise to the adjustment. \n 5.4 Cointrol will publish a notice of any adjustment under Clause 5.2 on the Cointrol website and/or within the application. Where reasonably practicable, this notice will be published in advance of the adjustment taking effect; where advance notice is not practicable due to the speed of network fee changes, notice will be published as soon as reasonably possible afterwards, and in any event within 48 hours. \n 5.5 A user who does not wish to continue holding transaction credits on the adjusted basis may, within 14 days of the notice under Clause 5.4, request a refund of the unused ETH value of their transaction credits at the rate that applied immediately before the adjustment. This right is in addition to, and does not affect, any statutory rights the user may have."
+    },
+    {
+     "heading": "6. Testnet Disclaimer (where applicable)",
+     "text": "6.1 Where Services operate on test networks: \n assets have no real-world value;\n data may be reset or deleted;\n addresses must not be reused on mainnet.\n 6.2 Testnet environments are provided strictly for development and evaluation."
+    },
+    {
+     "heading": "7. Artificial Intelligence & Cryptography",
+     "text": "7.1 Certain components of the Services may utilise: \n artificial intelligence,\n automated agents,\n cryptographic systems including post-quantum algorithms.\n 7.2 You acknowledge that: \n AI-generated outputs are probabilistic and may contain errors;\n cryptographic systems may evolve as standards develop;\n no cryptographic system is guaranteed to remain secure indefinitely.\n 7.3 Any outputs or recommendations are provided for informational purposes only and must be independently verified."
+    },
+    {
+     "heading": "8. No Financial, Legal, or Investment Advice",
+     "text": "8.1 Nothing provided through the Services constitutes: \n financial advice,\n legal advice,\n tax advice,\n investment advice.\n 8.2 Cointrol does not recommend or endorse any digital asset, protocol, or strategy. \n 8.3 You are solely responsible for evaluating risks and compliance."
+    },
+    {
+     "heading": "9. User Responsibilities",
+     "text": "9.1 You agree to: \n maintain adequate security over credentials and devices;\n verify all transaction details before approval;\n comply with applicable laws and regulations;\n ensure accuracy of submitted data;\n not misuse or interfere with the Services.\n 9.2 You are responsible for all activity authorised through your accounts or keys."
+    },
+    {
+     "heading": "10. Third-Party Networks and Services",
+     "text": "10.1 The Services rely on third parties including: \n blockchain networks\n RPC providers\n cloud platforms\n bundlers\n paymasters\n identity or analytics services\n 10.2 Cointrol is not responsible for outages, failures, or acts of these third parties."
+    },
+    {
+     "heading": "11. Intellectual Property",
+     "text": "11.1 All platform software, branding, documentation, and designs remain the property of Cointrol Limited or its licensors. \n 11.2 You receive a limited, non-exclusive, revocable licence to use the Services in accordance with these Terms."
+    },
+    {
+     "heading": "12. Privacy and Data Protection",
+     "text": "12.1 We process personal data in accordance with: \n UK GDPR\n Data Protection Act 2018\n 12.2 Our Privacy Policy forms part of these Terms. \n 12.3 You acknowledge that blockchain data is inherently public and immutable."
+    },
+    {
+     "heading": "13. Limitation of Liability",
+     "text": "13.1 To the maximum extent permitted by law: \n Cointrol shall not be liable for: \n loss of digital assets;\n blockchain failures;\n smart contract behaviour;\n indirect or consequential damages;\n loss of profits, revenue, or business;\n regulatory or tax consequences.\n 13.2 Our total aggregate liability shall not exceed the fees paid by you to Cointrol in the twelve (12) months preceding the event giving rise to the claim. \n 13.3 If no fees were paid, liability is limited to £100. \n 13.4 Nothing in this Clause 13 excludes or limits Cointrol's liability for death or personal injury caused by negligence, for fraud or fraudulent misrepresentation, or for any other liability which cannot be excluded or limited under applicable law. Where you are a consumer, this Clause 13 does not affect your statutory rights under the Consumer Rights Act 2015."
+    },
+    {
+     "heading": "14. No Warranties",
+     "text": "14.1 The Services are provided “as is” and “as available”. \n 14.2 We expressly disclaim all warranties, including implied warranties of merchantability, fitness for purpose, and non-infringement. \n 14.3 We do not warrant uninterrupted or error-free operation. \n 14.4 Nothing in this Clause 14 affects your statutory rights under the Consumer Rights Act 2015, including your right to services performed with reasonable care and skill"
+    },
+    {
+     "heading": "15. Indemnity",
+     "text": "15.1 You agree to indemnify Cointrol against losses, damages, costs and expenses arising from your breach of these Terms, your unlawful use of the Service, content or transactions you initiate, or your fraudulent or unlawful conduct, save that this indemnity does not extend to losses arising from Cointrol's own negligence, breach of these Terms, or breach of applicable law."
+    },
+    {
+     "heading": "16. Suspension and Termination",
+     "text": "16.1 We may suspend or terminate access where required by law or where use presents security, legal, or operational risk. \n 16.2 You may cease use at any time."
+    },
+    {
+     "heading": "17. Force Majeure",
+     "text": "17.1 Cointrol is not liable for delays or failures caused by events beyond reasonable control including: \n blockchain outages\n cyber incidents\n infrastructure failures\n regulatory changes\n acts of war or government.\n 17.2 For the treatment of extraordinary Ethereum network fee conditions affecting transaction credits, see Clause 5 (Extraordinary Network Conditions), which applies in place of this Clause 17 for that specific circumstance."
+    },
+    {
+     "heading": "18. Changes to Terms",
+     "text": "18.1 We may update these Terms periodically. Continued use constitutes acceptance."
+    },
+    {
+     "heading": "19. Governing Law",
+     "text": "19.1 These Terms are governed by the laws of England and Wales. \n 19.2 Courts of England and Wales shall have exclusive jurisdiction."
+    },
+    {
+     "heading": "20. Company Details",
+     "text": "20.1 Cointrol Limited, a company registered in England and Wales under company number 16569773, with its registered address at 21 Tressillian Crescent, London, SE4 1QJ. You can contact us at info@cointrol.co.uk ."
+    },
+    {
+     "heading": "21. Complaints",
+     "text": "21.1 If you have a complaint about the Service, please contact us at info@cointrol.co.uk . We will aim to acknowledge your complaint within 7 days and resolve it within 28 days."
+    },
+    {
+     "heading": "Falcon-1024 Paymaster",
+     "text": "The current paymaster for Falcon-1024 accounts has the address 0xA8A01d1dEDc09409fB1E56EF2169B7C0C3efa51b in Ethereum \n The current maximum limit for this paymaster is set to 0.003 ETH as of Sept 15, 2026 \n The current paymaster for Falcon-1024 has the address 0xD89bDE5c923f7282e16c0132dd7f87b7F837B9b2 in Polygon \n The current maximum limit for this paymaster is set to 2 POL as of Oct 17, 2026 \n The current paymaster for Falcon-1024 has the address 0xD89bDE5c923f7282e16c0132dd7f87b7F837B9b2 in Base \n The current maximum limit for this paymaster is set to 0.0001 ETH as of Oct 17 2026 \n The current paymaster for Falcon-1024 has the address 0xD89bDE5c923f7282e16c0132dd7f87b7F837B9b2 in Arbitrum \n The current maximum limit for this paymaster is set to 0.0005 ETH as of Oct 17, 2026 \n The current paymaster for Falcon-1024 has the address 0xD89bDE5c923f7282e16c0132dd7f87b7F837B9b2 in BNB Smart Chain \n The current maximum limit for this paymaster is set to 0.001 BNB as of Oct 17, 2026 \n The current paymaster for Falcon-1024 has the address 0xD89bDE5c923f7282e16c0132dd7f87b7F837B9b2 in Avalanche \n The current maximum limit for this paymaster is set to 0.06 AVAX as of Oct 17, 2026 \n The current paymaster for Falcon-1024 has the address 0xD89bDE5c923f7282e16c0132dd7f87b7F837B9b2 in XRPL EVM Sidechain \n The current maximum limit for this paymaster is set to 0.07 XRP as of Oct 17, 2026"
+    },
+    {
+     "heading": "Falcon-512 Paymaster",
+     "text": "The current paymaster for Falcon-512 account has the address 0x576f5Ad6950F61d147b0aAE401a365Fea24394Ea in Ethereum. \n The current maximum limit for this paymaster is set to 0.0015 ETH as of Sept 15, 2026 \n The current paymaster for Falcon-512 has the address 0x906a6bDEe5e558398375E341349cfE390142C1A0 in Polygon \n The current maximum limit for this paymaster is set to 1 POL as of Oct 17, 2026 \n The current paymaster for Falcon-512 has the address 0x906a6bDEe5e558398375E341349cfE390142C1A0 in Base \n The current maximum limit for this paymaster is set to 0.00005 ETH as of Oct 17 2026 \n The current paymaster for Falcon-512 has the address 0x906a6bDEe5e558398375E341349cfE390142C1A0 in Arbitrum \n The current maximum limit for this paymaster is set to 0.00025 ETH as of Oct 17, 2026 \n The current paymaster for Falcon-512 has the address 0x906a6bDEe5e558398375E341349cfE390142C1A0 in BNB Smart Chain \n The current maximum limit for this paymaster is set to 0.0005 BNB as of Oct 17, 2026 \n The current paymaster for Falcon-512 has the address 0x906a6bDEe5e558398375E341349cfE390142C1A0 in Avalanche \n The current maximum limit for this paymaster is set to 0.03 AVAX as of Oct 17, 2026 \n The current paymaster for Falcon-512 has the address 0x906a6bDEe5e558398375E341349cfE390142C1A0 in XRPL EVM Sidechain \n The current maximum limit for this paymaster is set to 0.035 XRP as of Oct 17, 2026"
+    }
+   ]
+  },
+  {
+   "title": "Privacy Policy",
+   "url": "https://cointrol.co/privacy-policy",
+   "lastUpdated": "2026-12-03",
+   "hash": "6ec6466bc7c49430b6c80868e332afc9798d5b7b9b2c5c512e18ed45eff7d892",
+   "sections": [
+    {
+     "heading": "1. Introduction",
+     "text": "Welcome to Cointrol Limited (“Cointrol”, “we”, “our”, “us”). We are committed to upholding privacy, security, and transparency across all of our platforms — including our Gobha wallet, Paymaster services, Bundler infrastructure, and related websites, APIs, and digital tools (collectively, the “Services”). \n Cointrol Limited is a UK-registered company developing post-quantum, non-custodial wallet infrastructure built on Ethereum ERC-4337 Account Abstraction , using Falcon (fips 206) for quantum-resistant digital signatures. \n We take privacy seriously. This document explains our policy regarding the collection, use, and protection of information when you interact with our Services."
+    },
+    {
+     "heading": "2. Our Approach to Privacy",
+     "text": "Cointrol is built on the principle of user sovereignty . Our architecture is designed so that no personal data is collected, stored, or processed by default . Your keys, identities, and transactions remain entirely under your control and are managed locally on your device or via your connected wallet. \n We will only collect or process data if: \n It is legally required (e.g. by financial regulations or compliance obligations), or\n You have explicitly consented to its collection for a specific purpose (e.g. account verification, or support request).\n When data collection is required, we will: \n Clearly inform you of what data is being collected and why.\n Request your informed consent before processing.\n Handle data securely and in accordance with applicable privacy laws including the UK GDPR and the Data Protection Act 2018 ."
+    },
+    {
+     "heading": "3. Information We May Collect (If Applicable)",
+     "text": "While our Services are designed to operate without collecting personal data , certain interactions may require limited information. Examples include: \n Contact or Support Enquiries \n Name, email address, organisation name, message content - to respond to your enquiries\n Regulatory Compliance \n Identity verification documents, proof of address -only if legally required (e.g. AML/KYC)\n Website Analytics (optional, if consented) \n Anonymous usage metrics - to improve system performance only \n Technical \n IP address, device information, browser type, application logs\n Ask Gobha (gobhawallet.com) \n Server raw access logs (visitor IP address, time, page requested, browser) for 1 year\n AI gateway counters and error logs\n Blockchain Identifiers \n Wallet addresses, transaction hashes and network metadata.\n Blockchain data is public and not controlled by Cointrol."
+    },
+    {
+     "heading": "4. Smart Contract and Blockchain Data",
+     "text": "All on-chain transactions (including UserOperations , Paymaster deposits , and Gobha deployments ) are public by design and stored on the Ethereum blockchain or compatible networks.\nSuch data — wallet addresses, transaction hashes, and smart contract interactions — are immutable and beyond our direct control . \n Public blockchain data is globally replicated and cannot be deleted nor modified. \n Cointrol does not link any blockchain addresses to real-world identities unless required by regulation and supported by user consent."
+    },
+    {
+     "heading": "5.1 Website Privacy",
+     "text": "The gobhawallet.com website sets no cookies and uses no website analytics. \n The site stores a small number of settings in your browser, such as your light or dark theme choice and, if you use BYOK (bring your own key), your AI settings (see 5.3). They stay on your device and aren't sent to us. \n Our content delivery network (CDN) provider, OVHCloud, maintains standard access logs, which may include IP addresses, request timestamps, requested resources and browser information. These logs are used for operational security, abuse prevention and service reliability. Raw access logs are retained for one year before being automatically deleted. OVHCloud hosts the site in the EU."
+    },
+    {
+     "heading": "5.2 Ask Gobha – AI Services",
+     "text": "Ask Gobha provides an artificial intelligence interface designed to assist users with questions concerning Gobha, blockchain technology and related services. \n The default AI service currently uses the Mistral-Small-3.2-24B-Instruct model hosted through OVHcloud's AI Endpoints infrastructure. Messages pass through Cointrol's own server at ai.gobhawallet.com before reaching AI endpoints. That server sees visitors' IP addresses, which it needs for per-visitor rate limits. \n When a user submits a query, the query and any relevant conversation context are transmitted to the AI service for the purpose of generating a response. This context can include text from the gobhawallet.com website, blockchain data that the assistant reads, and anything that the visitor pastes such as addresses, transaction hashes, and the content of Gobha share codes (contact names and addresses). \n Cointrol does not persistently store user conversations or use them to train artificial intelligence models. OVHcloud states that it does not use prompts to train models and keeps only the data needed for billing; the service runs in the EU. \n Request counters and error logs, which may include IP addresses, are kept for up to 30 days. They never include the content of your messages. \n Users should not submit private keys, wallet recovery phrases, passwords, confidential financial information or unnecessary personal or sensitive information to Ask Gobha."
+    },
+    {
+     "heading": "5.3 Bring Your Own Key (BYOK)",
+     "text": "Users may optionally connect their own AI provider using the Bring Your Own Key (BYOK) functionality. \n Your API key and AI settings are stored only in your browser on your device until you delete them in AI model settings. They are sent only to the provider you choose, never to Cointrol. \n The \"Connect with OpenRouter\" option requires the user to sign in on openrouter.ai. \n When using BYOK, queries and relevant conversation context are transmitted to the selected AI provider. The processing, retention and use of information by that provider are governed by its own privacy policies and service terms. \n Users should review the privacy and data retention policies of their selected AI provider before enabling this functionality."
+    },
+    {
+     "heading": "5.4 Contact Form",
+     "text": "Information submitted through the website contact form is forwarded by email to info@cointrol.co.uk . Contact form submissions are not retained in a website database. \n Information received by email is processed and retained as necessary to respond to enquiries, provide support and fulfil applicable legal obligations."
+    },
+    {
+     "heading": "6. Cookies and Local Storage",
+     "text": "Our website may use minimal local storage to maintain functionality (for example, session preferences or authentication tokens). We do not use tracking cookies, third-party advertising scripts, or analytics platforms that profile users. Where optional analytics are used (e.g. self-hosted performance metrics), they will be anonymised and clearly disclosed."
+    },
+    {
+     "heading": "7. Legal Basis for Processing",
+     "text": "Where we are legally required to process data, we do so under one or more of the following lawful bases: \n Consent: You have clearly agreed to the processing for a specific purpose.\n Legal Obligation: Processing is required to comply with applicable laws (e.g. AML/KYC, taxation, or regulatory reporting).\n Contract Performance \n Legitimate Interests: Security, fraud prevention, service improvement."
+    },
+    {
+     "heading": "8. Data Security",
+     "text": "Security is central to our mission. We employ post-quantum cryptography (Falcon-512 and Falcon-1024) and strict access controls for any system components that might process user-submitted data. \n When we engage service providers (e.g. cloud hosting, email, or payment gateways), we ensure that they meet or exceed industry security standards and comply with applicable data protection laws."
+    },
+    {
+     "heading": "9. How We Use Your Data",
+     "text": "We use data to: \n operate and secure services\n provide support\n comply with legal obligations\n detect fraud or abuse\n improve platform functionality\n We do not sell personal data."
+    },
+    {
+     "heading": "10. Data Retention",
+     "text": "We retain information only for as long as necessary to fulfil its intended purpose or to meet legal requirements, operational requirements, or for dispute resolution. Once the purpose expires, data is securely deleted or anonymised in compliance with GDPR retention guidelines. \n Blockchain data cannot be deleted, but we will not associate any personal identifiers with it unless explicitly required by law."
+    },
+    {
+     "heading": "11. Sharing Information",
+     "text": "We may share data with: \n infrastructure providers\n analytics providers\n professional advisors \n regulators (where legally required)\n All processors are contractually bound to confidentiality."
+    },
+    {
+     "heading": "12. Your Rights",
+     "text": "If you have provided data to us under consent, you retain full rights under the UK GDPR, including the right to: \n Access your information\n Correct inaccuracies\n Request deletion of your data (off-chain only)\n Withdraw consent at any time\n Restriction\n Objection\n Portability\n Requests can be made by contacting us using the details below."
+    },
+    {
+     "heading": "13. Security",
+     "text": "We use technical and organisational safeguards including encryption, access controls, and monitoring. However, no system is completely secure."
+    },
+    {
+     "heading": "14. International Data Transfers",
+     "text": "If any data is processed outside the United Kingdom, we will ensure that such transfers are made in compliance with applicable data protection laws and appropriate safeguards. \n Where applicable, we use UK adequacy regulations and standard contractual clauses."
+    },
+    {
+     "heading": "15. Updates to This Policy",
+     "text": "We may occasionally update this Privacy Policy to reflect changes in regulation or operational practices. All updates will be published on our website with a revised “Last Updated” date."
+    },
+    {
+     "heading": "16. Contact Information",
+     "text": "For questions, requests, or concerns regarding this Privacy Policy, please contact us at: \n Cointrol Limited \nRegistered in the United Kingdom\nEmail: info@cointrol.co.uk \nAddress: 21 Tressillian Crescent, London, SE4 1QJ (mail enquiries only)"
+    }
+   ]
+  },
+  {
+   "title": "Risk Disclosure",
+   "url": "https://cointrol.co/risk-disclosure-statement",
+   "lastUpdated": "2026-12-02",
+   "hash": "248c9e53c9841cf37fcb5fc45ec5db2c4dd340fd8c1a725400f63f8b8f04c9c7",
+   "sections": [
+    {
+     "heading": "Digital Asset Risk Disclosure",
+     "text": "Using blockchain technology involves substantial risk. \n By using Cointrol you acknowledge:"
+    },
+    {
+     "heading": "Market Risk",
+     "text": "Digital assets are volatile and may lose all value."
+    },
+    {
+     "heading": "Technical Risk",
+     "text": "Smart contracts, cryptography, and distributed systems may fail."
+    },
+    {
+     "heading": "Regulatory Risk",
+     "text": "Laws may change and affect availability or legality."
+    },
+    {
+     "heading": "Security Risk",
+     "text": "Loss of private keys results in permanent asset loss."
+    },
+    {
+     "heading": "Network Risk",
+     "text": "Congestion, forks, validator failures, or attacks may occur. \n Cointrol does not guarantee outcomes, asset values, or network performance. \n Use of the Services is entirely at your own risk."
+    }
+   ]
+  },
+  {
+   "title": "Non-Custodial Disclosure",
+   "url": "https://cointrol.co/non-custodial-disclosure",
+   "lastUpdated": "2026-12-02",
+   "hash": "e972464f6498996fd4b28557f6b04445607a6ca5249af9feadeb9dac378940eb",
+   "sections": [
+    {
+     "heading": "Non-Custodial Disclosure",
+     "text": "[Version 1.0 • Last updated: 2026-12-02] \n Cointrol is a non-custodial platform. \nWe do not hold your funds or private keys. \nYou are solely responsible for safeguarding your credentials and approving transactions. \nBlockchain transactions are irreversible."
+    }
+   ]
+  }
+ ]
+}

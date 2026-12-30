@@ -1,0 +1,15 @@
+---
+import StoreBadges from "./StoreBadges.astro";
+import { product } from "../lib/site";
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<section class="download-block" aria-labelledby="dl-h">
+  {!compact && <h2 id="dl-h">Get Gobha on every device you'll use</h2>}
+  {compact && <h2 id="dl-h" class="sr-only">Download Gobha Wallet</h2>}
+  <StoreBadges showWeb />
+  <p class="small">
+    Available for iPhone, iPad and Android.
+    {!product.stores.desktopApproved && <> Mac and Windows versions are coming to their app stores.</>}
+  </p>
+</section>

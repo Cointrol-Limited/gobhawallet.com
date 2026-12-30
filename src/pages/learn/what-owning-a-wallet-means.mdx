@@ -1,0 +1,37 @@
+---
+image: "/images/photos/stacked-layers.jpg"
+layout: ../../layouts/Article.astro
+title: "What does it mean to own a crypto wallet? | Gobha"
+description: "Owning a crypto wallet means holding the key that can sign for it. Custodial versus self-custody, and smart accounts versus ordinary addresses."
+h1: "What does it mean to own a crypto wallet?"
+name: "What owning a wallet means"
+section: Learn
+sectionHref: /learn/
+answer: "Owning a crypto wallet means holding the key that can sign for it. Whoever can sign controls the funds. With an exchange, the exchange holds the key; with Gobha, your device does."
+---
+
+## The key is what you own
+
+A crypto "wallet" doesn't hold coins the way a purse holds cash. The coins are recorded on a blockchain, against an **address**. What you actually hold is a **key**: a secret that lets you sign instructions such as "send 20 USDC to this address". The network accepts an instruction only if it's signed by the right key.
+
+So the practical question is always: **who can sign?** Whoever can sign for an address controls what's in it.
+
+## Custodial and self-custody
+
+- **Custodial** (most exchanges and many apps): the company holds the key and signs for you. You have an account with them, like a bank. They can freeze it, lose it, or be hacked, and you rely on them to give your funds back.
+- **Self-custody** (Gobha): the key is created and kept on your own device. Nobody else can sign for you, and nobody else can freeze or move your funds. The trade-off is that nobody can reverse your mistakes either.
+
+## Ordinary addresses and smart accounts
+
+There are two kinds of account on Ethereum-style networks:
+
+- An **externally owned address** (sometimes called an EOA, as created by wallets such as MetaMask) is controlled directly by one key. The same key controls that address on **every** compatible network.
+- A **smart account** is a small program (a smart contract) on the network. It decides which signatures to accept. Gobha accounts are smart accounts that accept **Falcon** post-quantum signatures from the key on your device.
+
+A smart account has to be **created on each network** before it exists there. That's why the network matters so much: see [Same address, different networks](/learn/same-address-different-networks/).
+
+## In Gobha
+
+- Each device creates its own key; keys are never copied between devices or sent to Cointrol.
+- There's **no seed phrase**. Instead, you set up [recovery](/features/recovery/): accounts you trust can move your account to a new key if a device is lost.
+- Each network has its own account, key and recovery set-up. See [Recovery per network](/learn/recovery-per-network/).

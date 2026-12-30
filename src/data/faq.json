@@ -1,0 +1,49 @@
+[
+  {
+    "q": "Is Gobha a custodial wallet?",
+    "a": "No. Your keys are created and kept on your devices. Cointrol can't move, freeze or recover your funds."
+  },
+  {
+    "q": "How do I get started?",
+    "a": "Install Gobha, sign in, then buy an entitlement in the app or import one that's been shared with you, and use it to create your account.",
+    "link": "/download/"
+  },
+  {
+    "q": "Does Gobha have a seed phrase?",
+    "a": "No. Instead, you set up recovery: other accounts you trust can move your account to a new device. Anyone asking for a seed phrase is a scammer."
+  },
+  {
+    "q": "What is a recovery contract?",
+    "a": "A small contract that lists the accounts allowed to recover yours and how many must agree.",
+    "link": "/features/recovery/"
+  },
+  {
+    "q": "Why does Falcon-1024 cost more?",
+    "a": "Its keys and signatures are larger, so checking them on-chain uses more gas.",
+    "link": "/post-quantum-wallet/"
+  },
+  {
+    "q": "Which networks does Gobha support?",
+    "a": "Ethereum, Base, Arbitrum, Polygon, BNB Smart Chain, Avalanche and XRPL EVM Sidechain.",
+    "link": "/networks/"
+  },
+  {
+    "q": "Can I get a refund?",
+    "a": "Paid by card and not used yet? You can refund it yourself from the Purchase page in the app. For bank transfer or crypto payments, contact support. Once a purchase has been used to create an account, it can't be refunded: the account exists on the blockchain and can't be undone."
+  },
+  {
+    "q": "I lost my phone. What now?",
+    "a": "If recovery is set up, start it from another device.",
+    "link": "/features/recovery/"
+  },
+  {
+    "q": "I sent crypto on the wrong network.",
+    "a": "Stop and don't send more. Paste the transaction hash into the search box to see what happened, then follow the steps on the guide.",
+    "link": "/learn/sent-to-wrong-network/"
+  },
+  {
+    "q": "Will Gobha support ever message me first?",
+    "a": "No. Gobha support never messages you first and never asks for keys, recovery details, or purchase codes.",
+    "link": "/learn/avoiding-scams/"
+  }
+]

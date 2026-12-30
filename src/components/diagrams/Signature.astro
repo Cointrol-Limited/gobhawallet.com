@@ -1,0 +1,19 @@
+---
+import Defs from "./Defs.astro";
+---
+<figure class="diagram">
+  <svg viewBox="0 0 700 150" role="img" aria-labelledby="sg-t sg-d">
+    <title id="sg-t">How a transaction is checked</title>
+    <desc id="sg-d">Your phone signs with Falcon. The transaction goes through the bundler to your account contract, which asks the Falcon verifier contract to check the signature, then approves or rejects the transaction.</desc>
+    <Defs />
+    {[["Your device", "signs with Falcon"], ["Bundler", "ERC-4337"], ["Your account", "smart contract"], ["Falcon verifier", "on-chain check"]].map(([t, s], i) => (
+      <g>
+        <rect class={`node${i === 3 ? " main" : ""}`} x={10 + i * 172} y="40" width="150" height="66" rx="8" />
+        <text x={85 + i * 172} y="68" text-anchor="middle" font-weight="700">{t}</text>
+        <text x={85 + i * 172} y="90" text-anchor="middle" font-size="13">{s}</text>
+        {i < 3 && <path class="edge" d={`M${162 + i * 172} 73 L${180 + i * 172} 73`} />}
+      </g>
+    ))}
+    <text x="350" y="138" text-anchor="middle" font-size="13">Valid signature → transaction runs · invalid → rejected</text>
+  </svg>
+</figure>

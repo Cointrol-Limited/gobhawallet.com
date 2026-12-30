@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import DownloadBlock from "../components/DownloadBlock.astro";
+import Planned from "../components/Planned.astro";
+import Recovery from "../components/diagrams/Recovery.astro";
+import { product } from "../lib/site";
+---
+<Base image="/images/photos/green-city-travel-corridors.jpg" title="A self-custody crypto wallet for you and your family | Gobha" description="Hold your own crypto with post-quantum signatures, send stablecoins or allowances to family, and recover a lost phone with your other devices." breadcrumbs={[{ name: "Individuals", href: "/individuals/" }]}>
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">Individuals</p>
+      <h1>Hold your own crypto, for you and your family</h1>
+      <p class="lede">With Gobha, your crypto stays in accounts only you control. No exchange holds it, no opening hours apply, and your keys live on your own devices.</p>
+      <DownloadBlock compact />
+    </div>
+  </section>
+  <div class="wrap prose">
+    <h2>Why self-custody?</h2>
+    <ul>
+      <li><strong>Always in your control.</strong> Nobody can freeze, lend out or lose your funds on your behalf.</li>
+      <li><strong>Any time.</strong> Send and receive at any hour, any day.</li>
+      <li><strong>Your keys, your devices.</strong> No seed phrase to write down or lose; recovery uses your other devices and people you trust.</li>
+    </ul>
+    <p>The trade-off: there's no company to reverse a mistake. Payments are final, so the habits on our Learn pages matter. <a href="/learn/good-habits/">Good habits →</a></p>
+
+    <h2>Family accounts</h2>
+    <p>Give each family member their own account on their own phone. Send pocket money or allowances in stablecoins, or pay each other directly.</p>
+
+    <h2>A family of five loses a phone</h2>
+    <Recovery devices={["Mum's phone", "Dad's phone", "Ana's phone", "Ben's phone", "Gran's phone"]} lost={2} confirm={[0, 1, 4]} caption="Each family phone can help recover the others. When one is lost, three of the remaining phones confirm a recovery, there's a 4-hour window to stop it if it isn't genuine, and the account moves to the new phone." />
+
+    <h2>Accounts and family paymasters</h2>
+    <p><strong>Accounts:</strong> one per person per network, Falcon-512 or Falcon-1024, with recovery contacts you choose.</p>
+    <p><strong>Family paymasters</strong> <Planned />, so you pay the family's network fees from one deposit:</p>
+    <div class="table-wrap"><table>
+      <thead><tr>{product.paymasterSizes.map((s) => <th>{s.name}</th>)}</tr></thead>
+      <tbody><tr>{product.paymasterSizes.map((s) => <td>Up to {s.accounts} accounts</td>)}</tr></tbody>
+    </table></div>
+    <p>The <strong>Premium</strong> version includes a monthly gas fee allowance for each account.</p>
+    <p><a href="/pricing/">See prices →</a></p>
+    <DownloadBlock />
+  </div>
+</Base>

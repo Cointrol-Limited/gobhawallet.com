@@ -1,0 +1,45 @@
+[
+  {
+    "type": "function",
+    "name": "permute",
+    "inputs": [
+      {
+        "name": "input",
+        "type": "uint64[25]",
+        "internalType": "uint64[25]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "output",
+        "type": "uint64[25]",
+        "internalType": "uint64[25]"
+      }
+    ],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "permuteRounds",
+    "inputs": [
+      {
+        "name": "input",
+        "type": "uint64[25]",
+        "internalType": "uint64[25]"
+      },
+      {
+        "name": "rounds",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "output",
+        "type": "uint64[25]",
+        "internalType": "uint64[25]"
+      }
+    ],
+    "stateMutability": "pure"
+  }
+]

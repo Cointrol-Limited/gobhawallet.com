@@ -1,0 +1,435 @@
+{
+  "schema": "gobha-networks/1",
+  "updated": "2026-12-02",
+  "note": "Public on-chain facts only. Addresses from Falcon1024 broadcast logs (DeployDeterministicStack, DeployTransactionPaymaster, DeployCointrolPaymentGateway), checked 2026-12-02. Never copy anything from .env files here.",
+  "deployer": {
+    "name": "Canonical CREATE2 proxy",
+    "address": "0x4e59b44847b379578588920cA78FbF26c0B4956C"
+  },
+  "entryPoint": {
+    "name": "EntryPoint",
+    "version": "0.8.0",
+    "address": "0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108"
+  },
+  "stack": {
+    "comment": "Same address on every mainnet and testnet listed below.",
+    "Falcon512Verifier": "0xd1585226f24D041a9051a36446d0a703E232c12B",
+    "Falcon1024Verifier": "0x316614f65F77F33b5A58Eb5be716a7168c7e9337",
+    "ZKNOX_F1600Helper": "0x1Bc8F5cBaaFBFF9287b2A58A55f47D7e359B4708",
+    "ZKNOX_ShakeBatchHelper": "0x52c2688b9EAE8E19091faC7283Dad2743F955791",
+    "RecoverableImplementation": "0x44C1B673f8fbBEd3aBF274b9d4528A2084C5e2Fb",
+    "QuantumAccountFactory512": "0x34B2E6a4a553A0Af7B0A0cAa175b284C05C01Eb8",
+    "QuantumAccount512Implementation": "0x01965d383ABec38d7031B63b75d36879F9452731",
+    "QuantumAccountFactory1024": "0x96515989861cfb487d0d153696527F14b9C10E38",
+    "QuantumAccount1024Implementation": "0xc42D3B1C9df4F9B3F2BEf6d439e1BeDC44F2c082"
+  },
+  "factoryLevels": {
+    "0x34B2E6a4a553A0Af7B0A0cAa175b284C05C01Eb8": 512,
+    "0x96515989861cfb487d0d153696527F14b9C10E38": 1024
+  },
+  "verifierLevels": {
+    "0xd1585226f24D041a9051a36446d0a703E232c12B": 512,
+    "0x316614f65F77F33b5A58Eb5be716a7168c7e9337": 1024
+  },
+  "chains": [
+    {
+      "chainId": 1,
+      "name": "Ethereum",
+      "slug": "ethereum",
+      "native": "ETH",
+      "testnet": false,
+      "explorer": "https://etherscan.io",
+      "rpc": [
+        "https://ethereum-rpc.publicnode.com",
+        "https://1rpc.io/eth"
+      ],
+      "transactionPaymasters": [
+        "0x576f5ad6950f61d147b0aae401a365fea24394ea",
+        "0xa8a01d1dedc09409fb1e56ef2169b7c0c3efa51b"
+      ],
+      "paymentGateway": "0x2c6b0d31b7157d8fd8f5c8eac17d467e4f8cb59f",
+      "sponsoredCap": {
+        "512": "0.0015 ETH",
+        "1024": "0.003 ETH",
+        "source": "Terms and Conditions, cointrol.co"
+      },
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT",
+          "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "decimals": 6
+        },
+        {
+          "symbol": "DAI",
+          "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "decimals": 18
+        },
+        {
+          "symbol": "WETH",
+          "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "decimals": 18
+        }
+      ],
+      "paymasterLevels": {
+        "0x576f5ad6950f61d147b0aae401a365fea24394ea": 512,
+        "0xa8a01d1dedc09409fb1e56ef2169b7c0c3efa51b": 1024
+      }
+    },
+    {
+      "chainId": 8453,
+      "name": "Base",
+      "slug": "base",
+      "native": "ETH",
+      "testnet": false,
+      "explorer": "https://basescan.org",
+      "rpc": [
+        "https://base-rpc.publicnode.com",
+        "https://1rpc.io/base"
+      ],
+      "transactionPaymasters": [
+        "0x906a6bdee5e558398375e341349cfe390142c1a0",
+        "0xd89bde5c923f7282e16c0132dd7f87b7f837b9b2"
+      ],
+      "paymentGateway": null,
+      "sponsoredCap": {
+        "512": "0.00005 ETH",
+        "1024": "0.0001 ETH",
+        "source": "Terms and Conditions, cointrol.co"
+      },
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "decimals": 6
+        },
+        {
+          "symbol": "WETH",
+          "address": "0x4200000000000000000000000000000000000006",
+          "decimals": 18
+        }
+      ],
+      "paymasterLevels": {
+        "0x906a6bdee5e558398375e341349cfe390142c1a0": 512,
+        "0xd89bde5c923f7282e16c0132dd7f87b7f837b9b2": 1024
+      }
+    },
+    {
+      "chainId": 42161,
+      "name": "Arbitrum",
+      "slug": "arbitrum",
+      "native": "ETH",
+      "testnet": false,
+      "explorer": "https://arbiscan.io",
+      "rpc": [
+        "https://arbitrum-one-rpc.publicnode.com",
+        "https://1rpc.io/arb"
+      ],
+      "transactionPaymasters": [
+        "0x906a6bdee5e558398375e341349cfe390142c1a0",
+        "0xd89bde5c923f7282e16c0132dd7f87b7f837b9b2"
+      ],
+      "paymentGateway": null,
+      "sponsoredCap": {
+        "512": "0.00025 ETH",
+        "1024": "0.0005 ETH",
+        "source": "Terms and Conditions, cointrol.co"
+      },
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT",
+          "onchainSymbol": "USD₮0",
+          "address": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+          "decimals": 6
+        },
+        {
+          "symbol": "WETH",
+          "address": "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+          "decimals": 18
+        }
+      ],
+      "paymasterLevels": {
+        "0x906a6bdee5e558398375e341349cfe390142c1a0": 512,
+        "0xd89bde5c923f7282e16c0132dd7f87b7f837b9b2": 1024
+      }
+    },
+    {
+      "chainId": 137,
+      "name": "Polygon",
+      "slug": "polygon",
+      "native": "POL",
+      "testnet": false,
+      "explorer": "https://polygonscan.com",
+      "rpc": [
+        "https://polygon-bor-rpc.publicnode.com",
+        "https://1rpc.io/matic"
+      ],
+      "transactionPaymasters": [
+        "0x906a6bdee5e558398375e341349cfe390142c1a0",
+        "0xd89bde5c923f7282e16c0132dd7f87b7f837b9b2"
+      ],
+      "paymentGateway": null,
+      "sponsoredCap": {
+        "512": "1 POL",
+        "1024": "2 POL",
+        "source": "Terms and Conditions, cointrol.co"
+      },
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT",
+          "address": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+          "decimals": 6
+        }
+      ],
+      "paymasterLevels": {
+        "0x906a6bdee5e558398375e341349cfe390142c1a0": 512,
+        "0xd89bde5c923f7282e16c0132dd7f87b7f837b9b2": 1024
+      }
+    },
+    {
+      "chainId": 56,
+      "name": "BNB Smart Chain",
+      "slug": "bnb-smart-chain",
+      "native": "BNB",
+      "testnet": false,
+      "explorer": "https://bscscan.com",
+      "rpc": [
+        "https://bsc-rpc.publicnode.com",
+        "https://1rpc.io/bnb"
+      ],
+      "transactionPaymasters": [
+        "0x906a6bdee5e558398375e341349cfe390142c1a0",
+        "0xd89bde5c923f7282e16c0132dd7f87b7f837b9b2"
+      ],
+      "paymentGateway": null,
+      "sponsoredCap": {
+        "512": "0.0005 BNB",
+        "1024": "0.001 BNB",
+        "source": "Terms and Conditions, cointrol.co"
+      },
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "decimals": 18
+        },
+        {
+          "symbol": "USDT",
+          "address": "0x55d398326f99059fF775485246999027B3197955",
+          "decimals": 18
+        }
+      ],
+      "paymasterLevels": {
+        "0x906a6bdee5e558398375e341349cfe390142c1a0": 512,
+        "0xd89bde5c923f7282e16c0132dd7f87b7f837b9b2": 1024
+      }
+    },
+    {
+      "chainId": 43114,
+      "name": "Avalanche",
+      "slug": "avalanche",
+      "native": "AVAX",
+      "testnet": false,
+      "explorer": "https://snowtrace.io",
+      "rpc": [
+        "https://avalanche-c-chain-rpc.publicnode.com",
+        "https://1rpc.io/avax/c"
+      ],
+      "transactionPaymasters": [
+        "0x906a6bdee5e558398375e341349cfe390142c1a0",
+        "0xd89bde5c923f7282e16c0132dd7f87b7f837b9b2"
+      ],
+      "paymentGateway": null,
+      "sponsoredCap": {
+        "512": "0.03 AVAX",
+        "1024": "0.06 AVAX",
+        "source": "Terms and Conditions, cointrol.co"
+      },
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT",
+          "address": "0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7",
+          "decimals": 6
+        }
+      ],
+      "paymasterLevels": {
+        "0x906a6bdee5e558398375e341349cfe390142c1a0": 512,
+        "0xd89bde5c923f7282e16c0132dd7f87b7f837b9b2": 1024
+      }
+    },
+    {
+      "chainId": 1440000,
+      "name": "XRPL EVM Sidechain",
+      "slug": "xrpl-evm",
+      "native": "XRP",
+      "testnet": false,
+      "explorer": "https://explorer.xrplevm.org",
+      "rpc": [
+        "https://rpc.xrplevm.org"
+      ],
+      "transactionPaymasters": [
+        "0x906a6bdee5e558398375e341349cfe390142c1a0",
+        "0xd89bde5c923f7282e16c0132dd7f87b7f837b9b2"
+      ],
+      "paymentGateway": null,
+      "sponsoredCap": {
+        "512": "0.035 XRP",
+        "1024": "0.07 XRP",
+        "source": "Terms and Conditions, cointrol.co"
+      },
+      "tokens": [],
+      "paymasterLevels": {
+        "0x906a6bdee5e558398375e341349cfe390142c1a0": 512,
+        "0xd89bde5c923f7282e16c0132dd7f87b7f837b9b2": 1024
+      }
+    },
+    {
+      "chainId": 11155111,
+      "name": "Ethereum Sepolia",
+      "slug": "sepolia",
+      "native": "ETH",
+      "testnet": true,
+      "mainnet": 1,
+      "explorer": "https://sepolia.etherscan.io",
+      "rpc": [
+        "https://ethereum-sepolia-rpc.publicnode.com"
+      ],
+      "transactionPaymasters": [],
+      "tokens": []
+    },
+    {
+      "chainId": 84532,
+      "name": "Base Sepolia",
+      "slug": "base-sepolia",
+      "native": "ETH",
+      "testnet": true,
+      "mainnet": 8453,
+      "explorer": "https://sepolia.basescan.org",
+      "rpc": [
+        "https://base-sepolia-rpc.publicnode.com"
+      ],
+      "transactionPaymasters": [],
+      "tokens": []
+    },
+    {
+      "chainId": 421614,
+      "name": "Arbitrum Sepolia",
+      "slug": "arbitrum-sepolia",
+      "native": "ETH",
+      "testnet": true,
+      "mainnet": 42161,
+      "explorer": "https://sepolia.arbiscan.io",
+      "rpc": [
+        "https://arbitrum-sepolia-rpc.publicnode.com"
+      ],
+      "transactionPaymasters": [],
+      "tokens": []
+    },
+    {
+      "chainId": 80002,
+      "name": "Polygon Amoy",
+      "slug": "polygon-amoy",
+      "native": "POL",
+      "testnet": true,
+      "mainnet": 137,
+      "explorer": "https://amoy.polygonscan.com",
+      "rpc": [
+        "https://polygon-amoy-bor-rpc.publicnode.com"
+      ],
+      "transactionPaymasters": [],
+      "tokens": []
+    },
+    {
+      "chainId": 97,
+      "name": "BNB Smart Chain Testnet",
+      "slug": "bnb-testnet",
+      "native": "BNB",
+      "testnet": true,
+      "mainnet": 56,
+      "explorer": "https://testnet.bscscan.com",
+      "rpc": [
+        "https://bsc-testnet-rpc.publicnode.com"
+      ],
+      "transactionPaymasters": [],
+      "tokens": []
+    },
+    {
+      "chainId": 43113,
+      "name": "Avalanche Fuji",
+      "slug": "avalanche-fuji",
+      "native": "AVAX",
+      "testnet": true,
+      "mainnet": 43114,
+      "explorer": "https://testnet.snowtrace.io",
+      "rpc": [
+        "https://avalanche-fuji-c-chain-rpc.publicnode.com"
+      ],
+      "transactionPaymasters": [],
+      "tokens": []
+    },
+    {
+      "chainId": 1449000,
+      "name": "XRPL EVM Sidechain Testnet",
+      "slug": "xrpl-evm-testnet",
+      "native": "XRP",
+      "testnet": true,
+      "mainnet": 1440000,
+      "explorer": "https://explorer.testnet.xrplevm.org",
+      "rpc": [
+        "https://rpc.testnet.xrplevm.org"
+      ],
+      "transactionPaymasters": [],
+      "tokens": []
+    }
+  ],
+  "unsupportedChains": [
+    {
+      "chainId": 10,
+      "name": "Optimism"
+    },
+    {
+      "chainId": 324,
+      "name": "zkSync Era"
+    },
+    {
+      "chainId": 59144,
+      "name": "Linea"
+    },
+    {
+      "chainId": 534352,
+      "name": "Scroll"
+    },
+    {
+      "chainId": 100,
+      "name": "Gnosis"
+    },
+    {
+      "chainId": 250,
+      "name": "Fantom"
+    },
+    {
+      "chainId": 25,
+      "name": "Cronos"
+    }
+  ],
+  "paymasterNote": "Ethereum's Transaction Paymasters are older deployments, so their addresses differ. The other six networks' paymasters were deployed together from the same deployer nonces, so each level has the same address on all six."
+}

@@ -1,0 +1,230 @@
+/* Gobha Wallet site styles. Palette: plan §5.4 (D19). */
+:root {
+  --charcoal: #1a1a1a;
+  --gold: #cba135;
+  --slate: #3e3e3e;
+  --ivory: #f8f8f5;
+  --emerald: #3baf75;
+
+  --bg: var(--ivory);
+  --card: #ffffff;
+  --fg: var(--charcoal);
+  --muted: #5a5a5a;
+  --border: #d9d9d4;
+  --primary: #1f7a4f;
+  --primary-fg: var(--ivory);
+  --accent-fill: var(--gold);
+  --accent-text: #86651a;
+  --band: var(--charcoal);
+  --band-fg: var(--ivory);
+  --band-accent: var(--gold);
+
+  --stop-fg: #b42318; --stop-bg: #fef3f2;
+  --caution-fg: #8a6400; --caution-bg: #fff8e1;
+  --ok-fg: var(--primary); --ok-bg: #ecf7f1;
+  --unknown-fg: var(--muted); --unknown-bg: #f0f0ec;
+
+  --radius: 10px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 4px 16px rgb(0 0 0 / 5%);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --measure: 70ch;
+  color-scheme: light;
+}
+
+/* Dark tokens: applied when the system is dark (and no light override), or when the toggle says dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--charcoal); --card: #242424; --fg: var(--ivory); --muted: #b3b3b3;
+    --border: var(--slate); --primary: var(--emerald); --primary-fg: var(--charcoal);
+    --accent-text: var(--gold); --band: var(--slate);
+    --stop-fg: #f97066; --stop-bg: #2d1b1b; --caution-fg: var(--gold); --caution-bg: #2b2616;
+    --ok-bg: #16281f; --unknown-bg: #2a2a2a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: var(--charcoal); --card: #242424; --fg: var(--ivory); --muted: #b3b3b3;
+  --border: var(--slate); --primary: var(--emerald); --primary-fg: var(--charcoal);
+  --accent-text: var(--gold); --band: var(--slate);
+  --stop-fg: #f97066; --stop-bg: #2d1b1b; --caution-fg: var(--gold); --caution-bg: #2b2616;
+  --ok-bg: #16281f; --unknown-bg: #2a2a2a;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: var(--font); font-size: 1.0625rem; line-height: 1.6;
+  background: var(--bg); color: var(--fg);
+}
+img, svg { max-width: 100%; height: auto; }
+a { color: var(--primary); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 3px; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin: 0 0 0.5em; }
+h2 { font-size: clamp(1.5rem, 3vw, 1.875rem); margin: 2em 0 0.5em; }
+h3 { font-size: 1.25rem; margin: 1.5em 0 0.4em; }
+p, li { max-width: var(--measure); }
+code, .mono { font-family: var(--mono); font-size: 0.9em; overflow-wrap: anywhere; }
+pre { max-width: 100%; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.95rem; }
+th, td { border-bottom: 1px solid var(--border); padding: 0.55em 0.6em; text-align: left; vertical-align: top; }
+th { font-weight: 600; }
+.table-wrap { overflow-x: auto; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--primary); color: var(--primary-fg); padding: 0.5em 1em; z-index: 100; }
+.skip:focus { left: 0.5em; top: 0.5em; }
+
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+.prose { max-width: 46rem; }
+main { padding-bottom: 4rem; }
+.lede { font-size: 1.2rem; color: var(--fg); max-width: 42rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--band); color: var(--band-fg); border-bottom: 2px solid var(--band-accent); }
+.site-header .wrap { display: flex; align-items: center; gap: 1rem; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 0.6rem; color: inherit; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+.brand img { width: 36px; height: 36px; border-radius: 8px; background: #fff; }
+.nav { display: flex; gap: 0.25rem; flex-wrap: wrap; flex: 1; }
+.nav a { color: var(--band-fg); text-decoration: none; padding: 0.4em 0.6em; border-radius: 6px; font-size: 0.97rem; }
+.nav a:hover, .nav a[aria-current="page"] { background: rgb(255 255 255 / 10%); }
+.nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--band-accent); }
+.header-tools { display: flex; align-items: center; gap: 0.5rem; }
+.icon-btn { background: transparent; color: var(--band-fg); border: 1px solid rgb(255 255 255 / 30%); border-radius: 6px; padding: 0.35em 0.6em; cursor: pointer; font: inherit; font-size: 0.9rem; }
+.icon-btn:hover { background: rgb(255 255 255 / 10%); }
+.menu-toggle { display: none; }
+@media (max-width: 960px) {
+  .menu-toggle { display: inline-block; margin-left: auto; }
+  .nav { display: none; flex-basis: 100%; flex-direction: column; padding-bottom: 0.75rem; }
+  .nav.open { display: flex; }
+  .header-tools .store-compact { display: none; }
+}
+
+/* Search */
+.search-row { background: var(--card); border-bottom: 1px solid var(--border); }
+.search-row .wrap { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 0.4em; padding: 0.65em 1.1em; border-radius: 8px; font-weight: 600; text-decoration: none; border: 2px solid var(--primary); background: var(--primary); color: var(--primary-fg); cursor: pointer; font: inherit; font-weight: 600; }
+.btn.secondary { background: transparent; color: var(--primary); }
+.btn:hover { filter: brightness(1.08); }
+
+/* Bands and cards */
+.band { background: var(--band); color: var(--band-fg); padding: 3.5rem 0 3rem; }
+.band a:not(.btn):not(.badge) { color: var(--band-fg); }
+.band .lede { color: var(--band-fg); }
+.band .eyebrow { color: var(--band-accent); }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; font-weight: 700; color: var(--accent-text); margin: 0 0 0.75rem; }
+.knot { height: 10px; margin: 2.5rem 0; background:
+  radial-gradient(circle at 5px 5px, var(--accent-fill) 2px, transparent 2.5px) 0 0 / 14px 10px repeat-x; opacity: 0.8; border: 0; }
+
+.cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 2rem 0; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; box-shadow: var(--shadow); }
+.card h3 { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+/* Learn index: the whole card is the link. Its text takes the card's own colours (cards swap to
+   the other mode's palette), not the page's. Every card is the same size (owner): the title stops
+   at three lines and the answer at four, each ending in "…", with "Read more →" at the foot. All
+   rows share one height (grid-auto-rows: 1fr), and the clamps keep that height small. */
+.learn-cards { grid-auto-rows: 1fr; }
+.learn-card { display: flex; flex-direction: column; padding: 1.1rem 1.2rem; text-decoration: none; color: var(--fg); }
+.learn-card h2, .learn-card p { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.learn-card h2 { -webkit-line-clamp: 3; line-clamp: 3; margin: 0 0 0.5rem; font-size: 1.3rem; line-height: 1.25; color: var(--primary); }
+.learn-card p { -webkit-line-clamp: 4; line-clamp: 4; margin: 0; font-size: 1.05rem; line-height: 1.5; }
+.learn-card .learn-more { margin-top: auto; padding-top: 0.6rem; font-size: 0.85rem; font-weight: 700; color: var(--primary); }
+.learn-card:hover h2, .learn-card:focus-visible h2 { text-decoration: underline; }
+.audience { display: grid; gap: 1.25rem; grid-template-columns: 1fr 1.18fr 1fr; align-items: stretch; margin: -2rem 0 2rem; position: relative; }
+.audience .card { display: flex; flex-direction: column; }
+.audience .card .more { margin-top: auto; font-weight: 600; }
+.audience .feature { border: 2px solid var(--accent-fill); transform: translateY(-0.5rem); }
+@media (max-width: 860px) { .audience { grid-template-columns: 1fr; margin-top: 1.5rem; } .audience .feature { order: -1; transform: none; } }
+
+.notice { border-left: 4px solid var(--accent-fill); background: var(--card); padding: 0.8rem 1rem; border-radius: 0 var(--radius) var(--radius) 0; margin: 1.25rem 0; max-width: 46rem; }
+.notice.stop { border-color: var(--stop-fg); }
+
+/* Owner placeholders and planned items: visible in local builds so they can't slip through. */
+.todo { background: #ffe58a; color: #3d2f00; padding: 0 0.3em; border-radius: 3px; font-family: var(--mono); font-size: 0.85em; }
+.planned { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent-text); border: 1px solid currentColor; border-radius: 999px; padding: 0.05em 0.6em; vertical-align: middle; }
+
+/* Store badges: official artwork, both at the same height (D20). .badge is the text button for the web app. */
+.badges { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 1rem 0; }
+.badge { display: inline-flex; align-items: center; justify-content: center; height: 48px; min-width: 150px; padding: 0 1rem; border-radius: 8px; background: #000; color: #fff; text-decoration: none; font-weight: 600; border: 1px solid #a6a6a6; }
+.badge.compact { height: 40px; min-width: 0; font-size: 0.85rem; }
+.store-badge { display: inline-block; line-height: 0; border-radius: 8px; }
+.store-badge img { display: block; height: 48px; width: auto; }
+.store-badge.compact img { height: 40px; }
+.store-badge[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
+
+/* Footer */
+.site-footer { background: var(--band); color: var(--band-fg); padding: 3rem 0 2rem; border-top: 2px solid var(--band-accent); font-size: 0.95rem; }
+.site-footer a { color: var(--band-fg); }
+.footer-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 1.5rem 0; }
+.footer-grid h2 { font-size: 0.95rem; margin: 0 0 0.6rem; color: var(--band-accent); }
+.footer-grid ul { list-style: none; padding: 0; margin: 0; }
+.footer-grid li { margin: 0.3rem 0; }
+.socials { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; list-style: none; padding: 0; }
+.fineprint { color: #c8c8c8; font-size: 0.82rem; }
+
+/* Floating "Ask the Gov" launcher and its toast (the modal itself is styled in public/agents/gov.css) */
+.gov-dock { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; pointer-events: none; }
+.gov-dock > * { pointer-events: auto; }
+.ask-launcher { margin: 0; box-shadow: 0 6px 24px rgb(0 0 0 / 25%); }
+.gov-toast:empty { display: none; }
+.gov-toast button { position: relative; margin: 0; padding: 0.55rem 0.85rem; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--fg); font: inherit; font-size: 0.9rem; box-shadow: 0 6px 24px rgb(0 0 0 / 20%); cursor: pointer; }
+/* A small tail pointing down at the launcher. */
+.gov-toast button::after { content: ""; position: absolute; right: 1.4rem; bottom: -6px; width: 10px; height: 10px; background: var(--card); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); transform: rotate(45deg); }
+.gov-toast.show button { animation: gov-toast-in 0.2s ease-out; }
+@keyframes gov-toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gov-toast.show button { animation: none; } }
+
+/* Verdict cards */
+.verdict { border-radius: var(--radius); padding: 0.9rem 1rem; margin: 0.6rem 0; border: 1px solid currentColor; }
+.verdict .label { font-weight: 800; letter-spacing: 0.04em; margin-right: 0.4em; }
+.verdict.ok { color: var(--ok-fg); background: var(--ok-bg); }
+.verdict.stop { color: var(--stop-fg); background: var(--stop-bg); }
+.verdict.caution { color: var(--caution-fg); background: var(--caution-bg); }
+.verdict.unknown, .verdict.info { color: var(--unknown-fg); background: var(--unknown-bg); }
+.verdict p { color: var(--fg); margin: 0.3em 0 0; }
+
+/* Diagrams */
+figure.diagram { margin: 1.5rem 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem 1.5rem 1rem; }
+figure.diagram figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; }
+.diagram svg { display: block; margin: 0 auto; font-size: 15px; }
+.diagram svg text { fill: var(--fg); font-family: var(--font); }
+.diagram .label-pill { fill: var(--card); stroke: var(--border); }
+.diagram .node { fill: var(--card); stroke: var(--primary); stroke-width: 2; }
+.diagram .node.main { stroke: var(--accent-fill); stroke-width: 3; }
+.diagram .node.lost { stroke: var(--stop-fg); stroke-dasharray: 5 4; }
+.diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+.diagram .arrowhead { fill: var(--muted); }
+
+/* Steps */
+ol.steps { counter-reset: step; list-style: none; padding: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 2.6rem; margin: 0.9rem 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--primary); color: var(--primary-fg); display: grid; place-items: center; font-weight: 700; font-size: 0.9rem; }
+
+details.faq { border-bottom: 1px solid var(--border); padding: 0.8rem 0; max-width: 46rem; }
+details.faq summary { cursor: pointer; font-weight: 600; }
+
+.breadcrumb { font-size: 0.88rem; margin: 1.25rem 0 0; color: var(--muted); }
+.breadcrumb a { color: var(--muted); }
+.page-head { padding: 2rem 0 0.5rem; }
+
+form.stack { display: grid; gap: 0.8rem; max-width: 34rem; }
+form.stack label { display: grid; gap: 0.25rem; font-weight: 600; font-size: 0.95rem; }
+input, select, textarea { font: inherit; padding: 0.55em 0.7em; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--fg); }
+textarea { min-height: 8rem; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+
+/* Dark mode: gold outline on the Gov toast (and its tail), to match the modal. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .gov-toast button { border: 2px solid var(--gold); }
+  :root:not([data-theme="light"]) .gov-toast button::after { border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); bottom: -7px; }
+}
+:root[data-theme="dark"] .gov-toast button { border: 2px solid var(--gold); }
+:root[data-theme="dark"] .gov-toast button::after { border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); bottom: -7px; }

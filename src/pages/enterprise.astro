@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import ContactForm from "../components/ContactForm.astro";
+import Planned from "../components/Planned.astro";
+import { product } from "../lib/site";
+---
+<Base image="/images/photos/server-hall-green-fibres.jpg" title="Post-quantum crypto accounts for enterprises | Gobha" description="Post-quantum smart accounts for company treasuries and institutions, on Cointrol's managed infrastructure or your own." breadcrumbs={[{ name: "Enterprise", href: "/enterprise/" }]}>
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">Enterprise</p>
+      <h1>Post-quantum accounts for companies and institutions</h1>
+      <p class="lede">Gobha's accounts sign with Falcon post-quantum signatures and run on standard ERC-4337 account abstraction. Cointrol can run the back-end infrastructure for you or help you run it yourself.</p>
+    </div>
+  </section>
+  <div class="wrap prose">
+    <h2>Two common needs</h2>
+    <p><strong>Company budgets and spending.</strong> A treasury account holds stablecoins; departments and staff get their own accounts with allowances and recovery set by the company.</p>
+    <p><strong>Quantum-resistant custody for your customers.</strong> An institution adds self-custody or custody products whose signatures don't rely on elliptic-curve cryptography.</p>
+    <h2>Your infrastructure or ours</h2>
+    <ul>
+      <li><strong>Cointrol-managed:</strong> our bundler and paymasters, no servers for you to run.</li>
+      <li><strong>Your own:</strong> keys kept inside your own network, and your own bundler and paymasters, with our help setting them up.</li>
+      {product.whiteLabel.live && product.whiteLabel.url && <li><strong>Your own brand:</strong> see <a href={product.whiteLabel.url}>Cointrol white label →</a></li>}
+    </ul>
+    <h2 id="paymasters">Paymasters for larger groups <Planned /></h2>
+    <p>A paymaster pays network fees for the accounts you choose, from a deposit you top up.</p>
+    <div class="cards paymaster-cards">
+      {product.enterprisePaymasterSizes.map((s) => (
+        <div class="card">
+          <h3>{s.name}</h3>
+          {s.accounts === null
+            ? <p>Unlimited accounts, on request. <a href="#contact">Talk to us</a>.</p>
+            : <p>Up to {s.accounts.toLocaleString("en-GB")} accounts</p>}
+        </div>
+      ))}
+    </div>
+    <p>Pricing depends on volume and set-up. You can check our contracts on every network yourself: <a href="/developers/">Developers</a>.</p>
+    <h2 id="contact">Talk to us</h2>
+    <ContactForm enterprise id="enterprise-contact" topics={["Budgets and spending", "Custody for customers", "White label", "Other"]} />
+  </div>
+</Base>
+<style>
+  .paymaster-cards { grid-template-columns: repeat(3, 1fr); margin: 1rem 0; }
+  @media (max-width: 640px) { .paymaster-cards { grid-template-columns: 1fr; } }
+</style>

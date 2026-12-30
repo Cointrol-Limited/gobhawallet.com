@@ -1,0 +1,57 @@
+---
+// The Gov: the site's assistant (agent network `gobha_guide`) in a modal on every page (plan §6C.2).
+// public/agents/gov.js opens it, starts the agentic-web runtime on first open and runs the
+// launcher and toast. The runtime fills the data-ns-slot elements (composed mode), and uses the
+// <details> around the settings slot as its "AI model settings" disclosure, which widens the modal.
+const suggestions = [
+  "What is Gobha?",
+  "Is this address safe to pay on Base?",
+  "I sent crypto on the wrong network",
+  "How does recovery work?",
+];
+---
+<dialog id="gov" class="gov" aria-labelledby="gov-title" data-pagefind-ignore>
+  <div class="gov-frame">
+    <header class="gov-head">
+      <img src="/images/gobha-logo-256.png" alt="" width="128" height="128" />
+      <div class="gov-name">
+        <!-- "Welcome to" shares its line with the buttons; the heading still reads in full,
+             "Welcome to Gobha Wallet", through the visually hidden copy inside it. -->
+        <div class="gov-toprow">
+          <span class="gov-kicker" aria-hidden="true">Welcome to</span>
+          <div class="gov-tools">
+            <button type="button" class="gov-iconbtn" id="gov-settings-toggle" aria-controls="gov-settings" aria-expanded="false"><span aria-hidden="true">⚙</span><span class="gov-btnlabel" id="gov-settings-label"> Settings</span></button>
+            <button type="button" class="gov-iconbtn" id="gov-close" aria-label="Close the Gov">×</button>
+          </div>
+        </div>
+        <h2 id="gov-title"><span class="sr-only">Welcome to </span><span class="gov-brand">Gobha Wallet</span></h2>
+      </div>
+    </header>
+    <div id="agent-app" class="gov-app" data-nsdeploy-ui data-network="gobha_guide">
+      <div class="gov-main">
+        <section class="gov-welcome" aria-label="Welcome">
+          <p class="gov-intro">Hi, I'm the Gov, Gobha's assistant. Ask me anything about Gobha, or paste an address to check it's safe to pay on a network.</p>
+          <p id="gov-status" class="small muted" role="status">The Gov is an AI assistant. It can make mistakes, and it gives information, not financial advice. Never share keys or recovery details.</p>
+          <div class="gov-suggest" aria-label="Suggested questions">
+            {suggestions.map((q) => <button type="button" class="gov-chip" data-q={q}>{q}</button>)}
+          </div>
+        </section>
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+      </div>
+      <details class="gov-settings" id="gov-settings">
+        <summary class="gov-settings-head"><span class="gov-settings-title">AI model settings</span><span class="gov-settings-close">Close settings ✕</span></summary>
+        <div data-ns-slot="settings"></div>
+      </details>
+    </div>
+    <p class="small muted gov-privacy">Your messages, and what the Gov reads from this site and from public blockchain nodes, go to the AI provider shown in the settings. When Gobha pays for the assistant, that's our provider; if you add your own key, your messages go straight to your provider from your browser. Nothing is stored on our servers.</p>
+  </div>
+</dialog>
+
+<div class="gov-dock" data-pagefind-ignore>
+  <div class="gov-toast" id="gov-toast" role="status"></div>
+  <button type="button" class="btn ask-launcher" id="ask-launcher" aria-haspopup="dialog" aria-controls="gov">Ask the Gov</button>
+</div>

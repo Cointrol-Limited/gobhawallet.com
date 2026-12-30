@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import StoreBadges from "../components/StoreBadges.astro";
+import Owner from "../components/Owner.astro";
+import { product } from "../lib/site";
+const s = product.stores;
+---
+<Base image="/images/photos/transport-hub-corridor.jpg" title="Download Gobha Wallet for iPhone, iPad and Android" description="Get Gobha Wallet from the App Store or Google Play, or use the web app. Set up takes a few minutes per device." breadcrumbs={[{ name: "Download", href: "/download/" }]}>
+  <div class="wrap prose">
+    <header class="page-head">
+      <h1>Download Gobha Wallet</h1>
+      <StoreBadges showWeb />
+      <p class="small">Requires iOS {s.minIos ?? <Owner />} or later, Android {s.minAndroid ?? <Owner />} or later.</p>
+      {!s.desktopApproved && <p class="small">Mac and Windows versions are coming to their app stores.</p>}
+    </header>
+    <h2>Setting up</h2>
+    <ol class="steps">
+      <li><strong>Install Gobha</strong> from the App Store or Google Play, using the links on this page.</li>
+      <li><strong>Sign in</strong> with Google, Microsoft, GitHub or Facebook, or register. The first time, you'll be asked to accept the Terms and Conditions, and to turn on fingerprint or face unlock if your device has it.</li>
+      <li><strong>Get an entitlement.</strong> An entitlement is what you buy to create an account. Either:
+        <ul>
+          <li><strong>buy one</strong> on the app's Purchase page, paying by card, bank transfer or crypto; or</li>
+          <li><strong>import one that's been shared with you</strong>, as a QR code or file, for example one you bought on another of your devices.</li>
+        </ul>
+      </li>
+      <li><strong>Create your account.</strong> Tap Create account, give it a name, choose the network and account type, and select the entitlement. Gobha creates a new signing key on this device and sets the account up on the blockchain. Keep the app open until it finishes.</li>
+      <li><strong>Set up recovery</strong> before you hold significant funds, so your other devices or people you trust can recover the account if this device is lost. <a href="/features/recovery/">How recovery works</a></li>
+    </ol>
+    <div class="notice">
+      <strong>An entitlement works like cash.</strong> Anyone who has an unused entitlement can redeem it. Share one only with your own devices or the person you bought it for, and check its status in the app after importing it. Gobha will never ask you for one. <a href="/learn/shared-files-and-qr-codes/">About shared files and QR codes</a>
+    </div>
+    <h2>Adding another device</h2>
+    <ol class="steps">
+      <li>Buy an entitlement on any of your devices, or on the new one.</li>
+      <li>If you bought it on another device, share it to the new device from the Purchase page (QR code or file) and import it there.</li>
+      <li>On the new device, create the account with that entitlement. Each device has its own key; keys are never copied between devices.</li>
+      <li>Add the devices to each other's recovery set-ups.</li>
+    </ol>
+    <p>Need help? <a href="/help/">Help and FAQ</a> · <a href="/learn/">Learn the basics</a></p>
+    <p class="small">Install Gobha only from the official stores, through these links. Fake wallet apps are common.</p>
+  </div>
+</Base>

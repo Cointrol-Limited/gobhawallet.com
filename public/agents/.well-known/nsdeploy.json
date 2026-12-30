@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "gobha_guide",
+      "front_man": "gobha_guide",
+      "aliases": [
+        "gobha_guide",
+        "gobha",
+        "ask_gobha"
+      ],
+      "url": "gobha_guide"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

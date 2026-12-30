@@ -1,0 +1,90 @@
+---
+import Base from "../layouts/Base.astro";
+import DownloadBlock from "../components/DownloadBlock.astro";
+import Planned from "../components/Planned.astro";
+import Payment from "../components/diagrams/Payment.astro";
+import Business from "../components/diagrams/Business.astro";
+import { product } from "../lib/site";
+---
+<Base image="/images/photos/road-past-five-banks.jpg" title="Stablecoin payments and accounts for small businesses | Gobha" description="Take stablecoin payments with no fee to receive, give each team its own budget, and keep control of your business funds across several devices." breadcrumbs={[{ name: "Small business", href: "/business/" }]}>
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">Small business</p>
+      <h1>Run your own business accounts with stablecoins</h1>
+      <p class="lede">Gobha lets a small business take payments in stablecoins and manage its own money across several devices, without a bank in the middle. You pay a network fee when you send. Receiving is free.</p>
+      <DownloadBlock compact />
+    </div>
+  </section>
+  <div class="wrap prose">
+    <h2>How does a stablecoin payment work?</h2>
+    <Payment />
+    <ol class="steps">
+      <li>You show your customer your address or QR code, and tell them which network you accept.</li>
+      <li>They send the stablecoin, such as USDC, from their own wallet.</li>
+      <li>The payment usually confirms within seconds to minutes, depending on the network.</li>
+      <li>It's in your account. There's no card processor, no settlement wait and no fee taken from what you receive.</li>
+    </ol>
+
+    <h2>Why run your own accounts?</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>With a bank or card processor</th><th>With Gobha</th></tr></thead>
+      <tbody>
+        <tr><td>Card payments can take days to settle</td><td>A stablecoin payment is usually confirmed within minutes</td></tr>
+        <tr><td>Transfers can wait for banking hours</td><td>The networks run all day, every day</td></tr>
+        <tr><td>Accounts can be frozen or closed by the provider</td><td>No platform holds your funds, so none can freeze your account</td></tr>
+        <tr><td>A percentage is taken from each payment you receive</td><td>Receiving is free; you pay a network fee only when you send</td></tr>
+      </tbody>
+    </table></div>
+    <div class="notice">
+      <strong>Be aware of the limits too.</strong> Stablecoin issuers such as Circle (USDC) and Tether (USDT) can freeze tokens at specific addresses. Self-custody removes the platform, not the issuer. Payments are final: there are no chargebacks, for you or for your customer. Stablecoins can lose their peg. Gobha doesn't connect to till systems or accounting software, so keep your own records. 
+    </div>
+
+    <h2>What can a business do with it?</h2>
+    <h3>A café or market stall</h3>
+    <p>Put your QR code by the till. Customers scan it, choose the network you've told them, and pay. You see the payment arrive on your device. At the end of the day, move takings to your main account on a second device.</p>
+    <h3>Budgets for each team</h3>
+    <p>Give marketing, operations and purchasing teams each their own account, on their own devices. The main account holds the funds and decides how much each team can spend. </p>
+
+    <h2>Receiving with Falcon-1024, spending with Falcon-512</h2>
+    <p>Falcon comes at two security levels. Falcon-1024 is the stronger, and its transactions cost more gas. Falcon-512 is lighter and cheaper to use.</p>
+    <p>A practical set-up: <strong>one Falcon-1024 account receives and holds the business's funds.</strong> It gives each spending account an allowance using a standard token approval. <strong>Falcon-512 spending accounts</strong> then spend within that allowance, and the main account can change or remove it at any time. </p>
+
+    <h2>Your keys never leave your devices</h2>
+    <p>There's no seed phrase to write down and no master password. Each device creates and keeps its own signing keys, protected by the device's secure storage and your biometrics. If a device is lost, your other devices can recover its accounts.</p>
+
+    <h2>How it works: a five-device business</h2>
+    <Business />
+    <ul>
+      <li><strong>Office desktop:</strong> the main Falcon-1024 account. Receives payments and sets each team's allowance.</li>
+      <li><strong>Manager's desktop, manager's phone, staff phone, shop tablet:</strong> Falcon-512 accounts that spend within their allowance.</li>
+      <li><strong>Recovery:</strong> any three of the five devices together can recover any one of them.</li>
+    </ul>
+    <h3>A phone is lost. What happens?</h3>
+    <ol class="steps">
+      <li>The staff member reports it and generates a new key on a new device. Three devices confirm the new key to process the recovery.</li>
+      <li>A 4-hour window gives the account's owner time to stop the recovery if it's not genuine.</li>
+      <li>The account on the replacement phone works with the new key. The lost phone's key no longer works.</li>
+    </ol>
+
+    <h2>Cover your team's fees with a paymaster <Planned /></h2>
+    <p>A paymaster pays network fees for the accounts you choose, from a deposit you top up. You buy it once in Gobha and decide which of your team's accounts it covers.</p>
+    <div class="cards paymaster-cards">
+      {product.businessPaymasterSizes.map((s) => (
+        <div class="card">
+          <h3>{s.name}</h3>
+          <p>Up to {s.accounts} accounts</p>
+        </div>
+      ))}
+    </div>
+    <p>Need more? Community, Large Community and Enterprise paymasters are on the <a href="/enterprise/#paymasters">Enterprise page</a>.</p>
+    
+    <div class="notice">
+      <strong>Before you buy:</strong> an account can't be undone once it's created on the blockchain. A card purchase you haven't used yet can be refunded from the app; other payment methods go through support. You can buy more later. <a href="/pricing/">See prices</a> · <a href={product.legal.terms}>Terms ↗</a>
+    </div>
+    <DownloadBlock />
+  </div>
+</Base>
+<style>
+  .paymaster-cards { grid-template-columns: repeat(3, 1fr); margin: 1rem 0; }
+  @media (max-width: 640px) { .paymaster-cards { grid-template-columns: 1fr; } }
+</style>

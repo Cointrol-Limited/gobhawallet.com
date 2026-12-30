@@ -1,0 +1,154 @@
+[
+  {
+    "type": "constructor",
+    "inputs": [
+      {
+        "name": "_f1600Helper",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "_shakeBatchHelper",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "f1600Helper",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "fwdNTT1024Packed",
+    "inputs": [
+      {
+        "name": "a",
+        "type": "uint256[1024]",
+        "internalType": "uint256[1024]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256[1024]",
+        "internalType": "uint256[1024]"
+      }
+    ],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "fwdNTT1024PackedAndMul",
+    "inputs": [
+      {
+        "name": "a",
+        "type": "uint256[1024]",
+        "internalType": "uint256[1024]"
+      },
+      {
+        "name": "h",
+        "type": "uint16[1024]",
+        "internalType": "uint16[1024]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256[1024]",
+        "internalType": "uint256[1024]"
+      }
+    ],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "invNTT1024Packed",
+    "inputs": [
+      {
+        "name": "a",
+        "type": "uint256[1024]",
+        "internalType": "uint256[1024]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256[1024]",
+        "internalType": "uint256[1024]"
+      }
+    ],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "loadPublicKey",
+    "inputs": [
+      {
+        "name": "publicKey",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "h",
+        "type": "uint16[1024]",
+        "internalType": "uint16[1024]"
+      }
+    ],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "shakeBatchHelper",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "verifySignature",
+    "inputs": [
+      {
+        "name": "signature",
+        "type": "bytes",
+        "internalType": "bytes"
+      },
+      {
+        "name": "messageHash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "h",
+        "type": "uint16[1024]",
+        "internalType": "uint16[1024]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  }
+]

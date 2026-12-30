@@ -1,0 +1,155 @@
+{
+  "name": "Gobha Wallet",
+  "siteUrl": "https://www.gobhawallet.com",
+  "canonicalDescription": "Gobha Wallet is a self-custody cryptocurrency wallet from Cointrol Limited that signs transactions with Falcon post-quantum digital signatures. It uses ERC-4337 account abstraction to hold assets and send transactions on Ethereum, Base, Arbitrum, Polygon, BNB Smart Chain, Avalanche and XRPL EVM Sidechain, with the same account address on each. Available for iPhone, iPad and Android, Gobha lets individuals and small businesses send and receive cryptocurrencies, including stablecoins, without handing control of their signing keys to anyone.",
+  "tagline": "Self-custody crypto wallet with post-quantum signatures, from Cointrol Limited.",
+  "company": {
+    "name": "Cointrol Limited",
+    "number": "16569773",
+    "jurisdiction": "England and Wales",
+    "registeredOffice": "21 Tressillian Crescent, London, SE4 1QJ",
+    "url": "https://cointrol.co"
+  },
+  "contact": {
+    "email": "info@cointrol.co.uk",
+    "contactEndpoint": "https://ai.gobhawallet.com/contact"
+  },
+  "assistant": {
+    "gateway": "https://ai.gobhawallet.com/v1",
+    "status": "https://ai.gobhawallet.com/v1/status"
+  },
+  "stores": {
+    "googlePlay": {
+      "id": "co.cointrol.wallet",
+      "url": "https://play.google.com/store/apps/details?id=co.cointrol.wallet"
+    },
+    "appStore": {
+      "id": "6807871774",
+      "url": "https://apps.apple.com/app/gobha-wallet/id6807871774"
+    },
+    "webApp": null,
+    "minIos": "16.4",
+    "minAndroid": "7.0",
+    "desktopApproved": false
+  },
+  "legal": {
+    "terms": "https://cointrol.co/terms-and-conditions",
+    "privacy": "https://cointrol.co/privacy-policy",
+    "risk": "https://cointrol.co/risk-disclosure-statement",
+    "nonCustodial": "https://cointrol.co/non-custodial-disclosure",
+    "urlsChecked": "2026-12-02"
+  },
+  "whiteLabel": {
+    "url": null,
+    "live": false
+  },
+  "social": [
+    {
+      "name": "Discord",
+      "url": "https://discord.gg/mDjQTDDWfb",
+      "sameAs": false
+    },
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/people/Cointrol-Limited/61579143162576/",
+      "sameAs": true
+    },
+    {
+      "name": "Substack",
+      "url": "https://paulangusbark.substack.com/",
+      "sameAs": false,
+      "personal": true
+    },
+    {
+      "name": "Medium",
+      "url": "https://medium.com/@paulangusbark",
+      "sameAs": false,
+      "personal": true
+    },
+    {
+      "name": "X",
+      "url": "https://x.com/cointrol_ltd",
+      "sameAs": true
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/company/cointrol-limited/",
+      "sameAs": true
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/Cointrol-Limited",
+      "sameAs": true
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@CointrolLimited",
+      "sameAs": true
+    }
+  ],
+  "recovery": {
+    "maxRecoveryContracts": 10,
+    "windowHours": 4
+  },
+  "falcon": {
+    "512": {
+      "nistLevel": 1,
+      "publicKeyBytes": 897
+    },
+    "1024": {
+      "nistLevel": 5,
+      "publicKeyBytes": 1793
+    }
+  },
+  "paymasterSizes": [
+    {
+      "name": "Family",
+      "accounts": 5
+    },
+    {
+      "name": "Large Family",
+      "accounts": 10
+    },
+    {
+      "name": "Extended Family",
+      "accounts": 25
+    }
+  ],
+  "businessPaymasterSizes": [
+    {
+      "name": "Team",
+      "accounts": 5
+    },
+    {
+      "name": "Large Team",
+      "accounts": 10
+    },
+    {
+      "name": "Extended Team",
+      "accounts": 25
+    }
+  ],
+  "enterprisePaymasterSizes": [
+    {
+      "name": "Community",
+      "accounts": 100
+    },
+    {
+      "name": "Large Community",
+      "accounts": 1000
+    },
+    {
+      "name": "Enterprise",
+      "accounts": null
+    }
+  ],
+  "paymastersOnSale": false,
+  "payments": {
+    "methods": [
+      "card",
+      "bank transfer",
+      "crypto"
+    ],
+    "refunds": "Paid by card and not used yet? You can refund it yourself from the Purchase page in the app. For bank transfer or crypto payments, contact support. Once a purchase has been used to create an account, it can't be refunded: the account exists on the blockchain and can't be undone."
+  }
+}

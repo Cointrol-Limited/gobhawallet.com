@@ -1,0 +1,22 @@
+---
+// Layout for question pages written in MDX (learn, features). Answer first (copy rules §5.7).
+import Base from "./Base.astro";
+interface FM { title: string; description: string; h1: string; answer: string; section?: string; sectionHref?: string; name?: string; faq?: { q: string; a: string }[]; updated?: string; image?: string }
+const fm = (Astro.props.frontmatter ?? Astro.props) as FM;
+const crumbs = fm.section ? [{ name: fm.section, href: fm.sectionHref ?? "/" }, { name: fm.name ?? fm.h1, href: Astro.url.pathname }] : [{ name: fm.name ?? fm.h1, href: Astro.url.pathname }];
+const ld: object[] = [{
+  "@type": "Article", headline: fm.h1, description: fm.description,
+  dateModified: fm.updated ?? "2026-12-02", author: { "@id": "https://www.gobhawallet.com/#org" }, publisher: { "@id": "https://www.gobhawallet.com/#org" },
+}];
+if (fm.faq?.length) ld.push({ "@type": "FAQPage", mainEntity: fm.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
+---
+<Base title={fm.title} description={fm.description} breadcrumbs={crumbs} jsonLd={ld} ogType="article" image={fm.image}>
+  <div class="wrap prose">
+    <header class="page-head">
+      <h1>{fm.h1}</h1>
+      <p class="lede">{fm.answer}</p>
+    </header>
+    <slot />
+    <p class="small muted" style="margin-top:3rem"><em>Information only, not financial advice.</em> Last updated {new Date(fm.updated ?? "2026-12-02").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.</p>
+  </div>
+</Base>

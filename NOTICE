@@ -1,0 +1,22 @@
+gobhawallet.com website
+Copyright 2026 Cointrol Limited
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Trademarks: "Gobha", "Gobha Wallet", "Cointrol" and the Gobha and Cointrol logos are
+trademarks of Cointrol Limited. They are not licensed under the Apache License, and this
+repository grants no right to use them. If you reuse this code, remove them.
+
+Third-party components:
+- vendor/agentify-website/ and public/agents/runtime/: from cognizant-ai-labs/agentic-web,
+  Apache License 2.0 (see vendor/agentify-website/LICENSE and vendor/agentify-website/UPSTREAM.txt).
+- public/contracts/abi/EntryPoint@0.8.0.json, BaseAccount@0.8.0.json, BasePaymaster@0.8.0.json:
+  ABIs (interface descriptions only) of eth-infinitism/account-abstraction v0.8.0, GPL-3.0.
+- public/fonts/uncial-antiqua-latin-400.woff2: Uncial Antiqua, Copyright 2011 Brian J. Bonislawsky
+  DBA Astigmatic (AOETI), SIL Open Font License 1.1 (see public/fonts/OFL-UncialAntiqua.txt).
+- public/images/textures/slate-1.jpg and slate-2.jpg: photos from Pexels (pexels.com; by Life of
+  Pix and by Yosuke Tanaka), used under the Pexels License; resized.
+- Bundled npm packages (Astro, React, viem, lz-string, Pagefind): see their own licences
+  in package-lock.json.
+- App Store and Google Play badges, when added, are used under Apple's and Google's badge
+  guidelines and are not licensed under the Apache License.

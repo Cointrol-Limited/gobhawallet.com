@@ -1,0 +1,41 @@
+---
+image: "/images/photos/steampunk-clock-tower.jpg"
+layout: ../../layouts/Article.astro
+title: "What happens if I lose my phone? Recovery in Gobha Wallet"
+description: "Recover a Gobha account with recovery contracts: up to 10, a threshold you choose, and a 4-hour window to limit attempts that aren't genuine."
+h1: "What happens if I lose my phone?"
+name: "Recovery"
+section: Features
+sectionHref: /features/recovery/
+answer: "If you've set up recovery, you can move your account to a new device. Accounts you trust, usually your other devices or family, confirm the recovery. A 4-hour window limits attempts that aren't genuine."
+faq:
+  - q: "Can Cointrol recover my account?"
+    a: "No. If every device is lost and no recovery is set up, nobody, including Cointrol, can get the account back."
+  - q: "How many recovery contracts can an account have?"
+    a: "Up to 10, each with a threshold you choose."
+---
+
+import Recovery from "../../components/diagrams/Recovery.astro";
+
+<Recovery />
+
+- **Recovery contracts:** up to 10 per account. Each lists the accounts allowed to recover yours.
+- **Threshold:** how many of the listed accounts must confirm, chosen by you.
+- **4-hour window:** time limit so non-genuine attempts don't persist indefinitely.
+- **Monitoring:** Gobha shows recovery attempts on your accounts.
+- **Per network:** recovery is set up separately on each network. [Why](/learn/recovery-per-network/)
+
+## How a recovery works
+
+1. Generate a new key on a new device and share the attestation transaction with listed accounts.
+2. From other devices, the listed accounts start a recovery for the lost device's account by signing and submitting the attestation, until the threshold is met.
+3. The 4-hour window begins. If the recovery isn't genuine, the account's owner can suspend it.
+4. The account owner then submits a transaction to update the public key that matches the attestation record. The lost device's key no longer works.
+
+<div class="notice stop">
+
+**Set up recovery before you hold significant funds.** If every device is lost and no recovery is set up, nobody, including Cointrol, can get the account back.
+
+</div>
+
+Only list accounts you control or trust completely: they can move your account to a new key. Be wary of recovery set-ups sent to you by others. See [Shared files and QR codes](/learn/shared-files-and-qr-codes/).

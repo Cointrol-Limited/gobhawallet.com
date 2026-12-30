@@ -1,0 +1,37 @@
+---
+image: "/images/photos/circuit-board-dark-traces.jpg"
+layout: ../../layouts/Article.astro
+title: "Is a Gobha QR code or share file safe to import? | Gobha"
+description: "A Gobha share adds a contact, coin, contract or recovery details, or fills in a transaction. Anyone can make one. Check what it contains before importing."
+h1: "Someone sent me a Gobha QR code or file. Is it safe to import?"
+name: "Shared files and QR codes"
+section: Learn
+sectionHref: /learn/
+answer: "A Gobha share is a QR code or file that adds a contact, coin, contract or recovery set-up, or fills in a transaction. Anyone can make one, so trust it only as much as the person who sent it. Paste it into the search box to see what it contains before you import it."
+---
+
+## Check it here first
+
+Paste the share's text (it starts with `cointrol://share/v1/`) into the search box at the top of this page, or drop a `cointrol-….json` file onto it. The page decodes it **in your browser**, shows what's inside, and flags known tricks. Nothing is uploaded; only addresses and network numbers are sent to public blockchain nodes for the checks.
+
+## Shares aren't signed
+
+Anybody can write a file that says it came from Gobha or Cointrol. The words "Gobha" or "Support" in a share prove nothing. Real support never sends you a share to act on.
+
+## The kinds of share, and what to watch for
+
+| Share | What it does | Watch for |
+|---|---|---|
+| Contact / profile | Adds a person and their addresses | A name that matches an existing contact but with **different addresses** (impersonation); addresses that start and end the same but differ in the middle; an address not created on that network |
+| Coin | Adds a token | A well-known name (USDC, USDT …) at the **wrong contract**; wrong **decimals**, which make amounts display wrongly |
+| Contract | Adds a contract you can call | Functions that hand over tokens or control (approve, setApprovalForAll, transferOwnership …) |
+| Recovery | Details a recovery set-up | The people listed could update the recovering account to use a new key. Use only participants you control or trust completely |
+| Transaction request | Pre-fills a transaction for you to sign | Requests to **approve** someone to take your tokens, especially with no limit; display details that don't match the real token |
+| Purchase code | Redeems a purchase | Works like cash: anyone with it can redeem it. Only open it on your own devices |
+
+## Good habits
+
+- Get shares in person, or through a channel you already trust.
+- Compare the whole address with the person, by another channel.
+- Prefer adding a contact by scanning their profile QR code face to face.
+- Never redeem or forward a purchase code you didn't expect.

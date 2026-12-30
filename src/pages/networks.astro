@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+import Owner from "../components/Owner.astro";
+import CapCheck from "../islands/CapCheck.tsx";
+import { mainnets, testnets, networks, explorerAddress, listJoin, networkNames } from "../lib/site";
+---
+<Base image="/images/photos/green-network-grid.jpg" title="Networks supported by Gobha Wallet" description="Gobha works on Ethereum, Base, Arbitrum, Polygon, BNB Smart Chain, Avalanche and XRPL EVM Sidechain. Contracts, limits and explorer links." breadcrumbs={[{ name: "Networks", href: "/networks/" }]}>
+  <div class="wrap">
+    <header class="page-head prose">
+      <h1>Which blockchains does Gobha support?</h1>
+      <p class="lede">Gobha works on seven networks: {listJoin(networkNames)}. Your account address is the same on all seven, but <strong>each network has its own account</strong>, created separately.</p>
+    </header>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Network</th><th>Chain ID</th><th>Fees paid in</th><th>Sponsored cap per transaction (512 / 1024)</th><th>Explorer</th></tr></thead>
+        <tbody>
+          {mainnets.map((c) => (
+            <tr id={c.slug}>
+              <td><strong>{c.name}</strong></td><td>{c.chainId}</td><td>{c.native}</td>
+              <td>{c.sponsoredCap ? `${c.sponsoredCap["512"]} / ${c.sponsoredCap["1024"]}` : <Owner label="cap" />}</td>
+              <td><a href={c.explorer}>{new URL(c.explorer).host}</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted prose">Sponsored caps are from the <a href="https://cointrol.co/terms-and-conditions">Terms and Conditions ↗</a>. The cap that applies is the one held by each paymaster contract, which you can read live:</p>
+    <CapCheck client:visible />
+    <div class="prose">
+      <p><strong>Before you receive on a network,</strong> make sure your account has been created there. <a href="/learn/same-address-different-networks/">Same address, different networks →</a></p>
+      <p>Gobha can't receive on Bitcoin, Solana or the XRP Ledger. <a href="/learn/networks-gobha-cannot-use/">Networks Gobha can't use →</a></p>
+      <h2>Contracts</h2>
+      <p>Gobha's core contracts are at the same address on every network, deployed through the canonical CREATE2 deployer (<code>{networks.deployer.address}</code>). Full list, ABIs and live checks: <a href="/developers/">Developers</a>.</p>
+      <h2>Test networks</h2>
+      <p>For developers: {listJoin(testnets.map((t) => t.name))}. Test coins have no value.</p>
+    </div>
+  </div>
+</Base>

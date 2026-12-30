@@ -1,0 +1,47 @@
+---
+image: "/images/photos/glowing-network-paths.jpg"
+layout: ../../layouts/Article.astro
+title: "Same address on every network: is it the same wallet? | Gobha"
+description: "Your Gobha address is the same on every supported network, but each network has its own account. Only send on a network where the account has been created."
+h1: "My address is the same on every network. Is it the same wallet?"
+name: "Same address, different networks"
+section: Learn
+sectionHref: /learn/
+answer: "Your Gobha address is the same on every supported network, but each network has its own account. Think of the same street address in a different town. Only send on a network where your account has already been created."
+faq:
+  - q: "Is my Gobha account on Base the same as on Polygon?"
+    a: "No. The address is the same, but each network has its own account, with its own key and recovery set-up."
+  - q: "Can I receive on a network where my account doesn't exist yet?"
+    a: "Don't. As general good practice for smart-account wallets, only receive on a network where the account has been created. Add the network in Gobha first."
+---
+
+import Diagram from "../../components/diagrams/SameAddress.astro";
+
+<Diagram />
+
+## Why the address is the same
+
+A Gobha address is worked out from Gobha's account factory and a number unique to your account. The factory sits at the same address on all seven supported networks, so the same account details give the same address on each. That's convenient: you can share one address.
+
+## Why it isn't the same account
+
+The address being the same doesn't mean the account exists everywhere. Each network keeps its own records, and a smart account has to be **created on each network separately**. On a network where it hasn't been created, there's nothing at that address yet, and nobody has proven control of it there.
+
+Each network also has its **own key**, **own recovery set-up** and **own key history**. Recovery contacts set up on Base don't protect the same address on Polygon, and changing the key on one network doesn't change it on the others.
+
+## The good habit
+
+This applies to smart-account wallets in general, not only Gobha:
+
+- **Before you receive on a network, make sure your account has been created there.** In Gobha, add the network first.
+- **Before you pay someone, check their account exists on the network you're paying on.** Paste their address into the search box at the top of this page to check, or ask them to confirm in their app.
+- **Send a small test first** to any new address or network.
+
+## Ordinary wallets are different
+
+If you're used to wallets such as MetaMask, you may expect your address to work on every network. For an ordinary address that's true, because the same key controls it everywhere. For a smart account it isn't. This is the most common wrong assumption people bring with them.
+
+## Two more things to know
+
+- **Falcon-512 and Falcon-1024 accounts have different addresses**, even with the same name, because they come from different factories.
+- **Tokens are per network.** USDC on Base isn't the same token as USDC on Ethereum. Moving between them needs a bridge or an exchange. See [Choosing a network](/learn/choosing-a-network/).

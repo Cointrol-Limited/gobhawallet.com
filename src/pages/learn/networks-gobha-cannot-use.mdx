@@ -1,0 +1,29 @@
+---
+image: "/images/photos/bridge-in-the-fog.jpg"
+layout: ../../layouts/Article.astro
+title: "Networks Gobha Wallet can't use | Gobha"
+description: "Gobha can't receive on Bitcoin, Solana or the XRP Ledger. It supports XRPL EVM Sidechain, which is a different network. Funds sent there are likely lost."
+h1: "Which networks can't Gobha use?"
+name: "Networks Gobha can't use"
+section: Learn
+sectionHref: /learn/
+answer: "Gobha can't receive on Bitcoin, Solana or the XRP Ledger (it supports XRPL EVM Sidechain, which is a different network). Funds sent to a Gobha address there are likely lost although their address formats are noticeably different."
+---
+
+## Non-EVM networks
+
+Gobha works on Ethereum-compatible ("EVM") networks. Networks such as **Bitcoin**, **Solana** and the **XRP Ledger** use different address formats and a different kind of account. A Gobha address means nothing there.
+
+## The XRP Ledger and XRPL EVM Sidechain are different
+
+Gobha supports **XRPL EVM Sidechain**, an Ethereum-compatible network that uses XRP for fees. It's separate from the **XRP Ledger** itself, where addresses start with "r". Don't send from the XRP Ledger to a Gobha address, and don't give an "r…" address to Gobha.
+
+## Other EVM networks
+
+Some networks look like the ones Gobha supports but aren't, for example Optimism, Linea, Scroll or zkSync. The address format is the same, so a wallet will let you send, but there is no Gobha account there and nobody can currently create one. Funds sent there are stuck unless Cointrol one day deploys Gobha on that network, and even then the outcome isn't guaranteed.
+
+## Test networks
+
+Test networks (such as Sepolia) are for developers. Test coins have no value. A Gobha account on a test network doesn't mean the account exists on a real network, or the reverse.
+
+The full list of supported networks is on [Networks](/networks/).

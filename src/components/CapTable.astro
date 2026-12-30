@@ -1,0 +1,18 @@
+---
+import { mainnets } from "../lib/site";
+import Owner from "./Owner.astro";
+import CapCheck from "../islands/CapCheck.tsx";
+---
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">Maximum fee Cointrol covers per sponsored transaction, by network</caption>
+    <thead><tr><th>Network</th><th>Falcon-512 accounts</th><th>Falcon-1024 accounts</th></tr></thead>
+    <tbody>
+      {mainnets.map((c) => (
+        <tr><td>{c.name}</td>{c.sponsoredCap ? <><td>{c.sponsoredCap["512"]}</td><td>{c.sponsoredCap["1024"]}</td></> : <td colspan="2"><Owner label="cap" /></td>}</tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="small muted">Caps are set by Cointrol and can change. The figures above are from the <a href="https://cointrol.co/terms-and-conditions">Terms and Conditions ↗</a>; each paymaster's contract holds the cap that actually applies, and you can read it live:</p>
+<CapCheck client:visible />

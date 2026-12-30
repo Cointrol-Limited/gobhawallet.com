@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+const pages = Object.values(import.meta.glob("./*.mdx", { eager: true })) as any[];
+const order = ["what-owning-a-wallet-means","same-address-different-networks","choosing-a-network","sent-to-wrong-network","networks-gobha-cannot-use","exchanges","payments-are-final","recovery-per-network","shared-files-and-qr-codes","avoiding-scams","good-habits","how-falcon-works","glossary"];
+const items = pages.map((p) => ({ url: p.url, ...p.frontmatter })).sort((a, b) => order.indexOf(a.url.split("/").filter(Boolean).pop()) - order.indexOf(b.url.split("/").filter(Boolean).pop()));
+---
+<Base image="/images/photos/steampunk-city-rails.jpg" title="Learn: crypto wallet basics, explained plainly | Gobha" description="Plain answers to the questions people ask about crypto wallets: owning a wallet, choosing a network, mistakes, exchanges, scams and good habits." breadcrumbs={[{ name: "Learn", href: "/learn/" }]}>
+  <div class="wrap">
+    <header class="page-head prose">
+      <h1>Learn the basics</h1>
+      <p class="lede">Plain answers to the questions people ask when they start using a crypto wallet. Most of this applies to any wallet, not just Gobha.</p>
+    </header>
+    <div class="cards learn-cards">
+      {items.map((p) => (
+        <a class="card learn-card" href={p.url}>
+          <h2>{p.h1}</h2>
+          <p>{p.answer}</p>
+          <span class="learn-more" aria-hidden="true">Read more →</span>
+        </a>
+      ))}
+    </div>
+    <p><a href="/post-quantum-wallet/">What Falcon post-quantum signatures protect →</a></p>
+  </div>
+</Base>

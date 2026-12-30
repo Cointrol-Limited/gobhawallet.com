@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base image="/images/photos/padlock-coin-studio.jpg" title="ERC-8313: Protocol Interaction Manifests, explained | Gobha" description="What a Protocol Interaction Manifest (PIM) is, the status of ERC-8313, and how Gobha uses it." breadcrumbs={[{ name: "Developers", href: "/developers/" }, { name: "ERC-8313", href: "/developers/erc-8313/" }]}>
+  <div class="wrap prose">
+    <header class="page-head">
+      <h1>What is a Protocol Interaction Manifest?</h1>
+      <p class="lede">A Protocol Interaction Manifest (PIM) is a JSON document that describes how to use a protocol's contracts: what to read, what to calculate, and which transactions to build for each thing a user wants to do. ERC-8313 is the draft standard that defines it. <strong>It's a draft and may change.</strong></p>
+    </header>
+    <h2>Status</h2>
+    <ul>
+      <li>Draft, Standards Track ERC, created 19 June 2026.</li>
+      <li>Details on <a href="https://eip.tools/eip/8313">EIP tools</a>; discussion on <a href="https://ethereum-magicians.org/t/erc-8313-protocol-interaction-manifest/28663">Ethereum Magicians</a>.</li>
+    </ul>
+    <h2>What's in a PIM</h2>
+    <p>Nine required top-level sections: <code>schemaVersion</code>, <code>metadata</code>, <code>contracts</code>, <code>types</code>, <code>lookups</code>, <code>calculations</code>, <code>intents</code>, <code>ui</code> and <code>signatures</code>.</p>
+    <h2>Rules an engine applies</h2>
+    <ul>
+      <li>Reject an expired PIM (<code>validUntil</code>), or one whose <code>chainId</code> list doesn't include the current chain.</li>
+      <li>Interact only with contracts declared in <code>contracts</code>.</li>
+      <li>Lookups never change state.</li>
+      <li>A PIM covers several chains only if every contract has the same address on all of them.</li>
+      <li>Unsigned PIMs are Trust Level 0.</li>
+      <li>Simulate before sending any transaction.</li>
+    </ul>
+    <h2>PIMs and ABIs</h2>
+    <p>A PIM names functions; it doesn't carry their full signatures. Engines still need the ABIs to encode calls and to tell overloaded functions apart, so Gobha publishes both: the <a href="/developers/">contract registry</a> holds the ABIs, and each contract will link to the PIMs that use it.</p>
+    <h2>Gobha's PIMs</h2>
+    <p><span class="planned">Coming soon</span> Gobha's PIMs will be signed with a dedicated Falcon-512 key, using the FIPS 206 packed signature format, and published under <code>/pim/</code> with the public key in <code>/pim/signers.json</code>.</p>
+    <p>This website never builds or sends transactions. The Gov, the site's assistant, can explain a PIM's steps and run its read-only lookups; executing intents belongs in a wallet.</p>
+  </div>
+</Base>

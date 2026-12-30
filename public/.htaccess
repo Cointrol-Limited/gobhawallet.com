@@ -1,0 +1,62 @@
+# gobhawallet.com on OVH Web Hosting (Apache) behind CDN Basic. Plan §3.2.
+# The site is static: no PHP is shipped, and any .php request is refused (§6C.3).
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Refuse every PHP request.
+  RewriteRule \.php$ - [F,L,NC]
+
+  # One canonical host (D1): every other Gobha host, and HTTP, 301 to https://www.gobhawallet.com, keeping the path.
+  # (Two rules: mod_rewrite's [OR] binds tighter than the implicit AND, so one rule can't express this.)
+  # Staging (staging.gobhawallet.com) is exempt so it can be tested before go-live.
+  RewriteCond %{HTTP_HOST} !^(www|staging)\.gobhawallet\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.gobhawallet.com/$1 [R=301,L]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # Old paths.
+  RewriteRule ^(contact|faq)/?$ /help/ [R=301,L]
+  # The assistant moved from its own page into the Gov modal on every page; ?ask opens it (QSA keeps &q=).
+  RewriteRule ^assistant/?$ /?ask [R=301,L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # Strict CSP: no third-party scripts (protects visitors' AI keys, §6.5). connect-src lists the
+  # public RPCs, the inference gateway and the BYOK providers. Keep in step with src/data/networks.json.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://ai.gobhawallet.com https://openrouter.ai https://api.otari.ai https://oai.endpoints.kepler.ai.cloud.ovh.net https://api.openai.com https://*.publicnode.com https://1rpc.io https://rpc.xrplevm.org https://rpc.testnet.xrplevm.org; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
+
+  # Public agent files and the contract registry: readable by any origin (agentic web spec).
+  <FilesMatch "(agent-manifest\.json|agent-mcp\.json|\.network\.json|links\.json|index\.json|@[^/]+\.json)$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+
+  # HTML: short cache. Hashed build assets: long cache.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>

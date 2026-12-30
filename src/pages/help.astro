@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import ContactForm from "../components/ContactForm.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import faq from "../data/faq.json";
+import { product } from "../lib/site";
+const ld = [{ "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }];
+---
+<Base image="/images/photos/circuit-board-chip-array.jpg" title="Gobha Wallet help, FAQ and contact" description="Answers to common questions about Gobha Wallet, and how to contact support." breadcrumbs={[{ name: "Help", href: "/help/" }]} jsonLd={ld}>
+  <div class="wrap prose">
+    <header class="page-head">
+      <h1>How can we help?</h1>
+      <p class="lede">Search the answers below, ask the Gov, or send us a message.</p>
+    </header>
+    <div class="notice stop"><strong>We never message you first.</strong> Gobha support never asks for keys, recovery details or purchase codes. Anyone who does is a scammer.</div>
+    <h2>Frequently asked questions</h2>
+    {faq.map((f) => (
+      <details class="faq">
+        <summary>{f.q}</summary>
+        <p>{f.a} {f.link && <a href={f.link}>More →</a>}</p>
+      </details>
+    ))}
+    <h2>Questions about the legal pages</h2>
+    <p>Our legal pages are on cointrol.co: <a href={product.legal.terms}>Terms and Conditions ↗</a>, <a href={product.legal.privacy}>Privacy Policy ↗</a>, <a href={product.legal.risk}>Risk Disclosure ↗</a> and <a href={product.legal.nonCustodial}>Non-Custodial Disclosure ↗</a>. The Gov can point you to the relevant passage; the pages on cointrol.co are the authoritative versions.</p>
+    <h2 id="contact">Contact us</h2>
+    <ContactForm id="help-contact" topics={["Account set-up", "Payment", "Recovery", "Bug", "Other"]} />
+    <SocialLinks detailed />
+  </div>
+</Base>

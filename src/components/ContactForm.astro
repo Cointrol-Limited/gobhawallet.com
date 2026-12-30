@@ -1,0 +1,42 @@
+---
+// Posts to the gateway's POST /contact (D26), which emails info@cointrol.co.uk and stores nothing.
+// The gateway isn't deployed yet; the form falls back to the mailto link when the post fails.
+import { product } from "../lib/site";
+interface Props { topics: string[]; enterprise?: boolean; id?: string }
+const { topics, enterprise = false, id = "contact" } = Astro.props;
+---
+<form class="stack contact-form" id={id} data-endpoint={product.contact.contactEndpoint} data-pagefind-ignore>
+  <label>Name <input name="name" required maxlength="100" autocomplete="name" /></label>
+  <label>{enterprise ? "Work email" : "Email"} <input name="email" type="email" required maxlength="200" autocomplete="email" /></label>
+  {enterprise && <label>Organisation <input name="organisation" maxlength="200" autocomplete="organization" /></label>}
+  <label>{enterprise ? "What are you looking for?" : "Topic"}
+    <select name="topic" required>{topics.map((t) => <option>{t}</option>)}</select>
+  </label>
+  <label>Message <textarea name="message" required maxlength="5000"></textarea></label>
+  <input type="hidden" name="form" value={enterprise ? "enterprise" : "help"} />
+  <p class="small">{enterprise ? "We'll reply by email. We don't add you to a mailing list." : "Never include keys, codes or recovery details. We'll never ask for them."}</p>
+  <div><button class="btn" type="submit">Send</button></div>
+  <p class="small" role="status" aria-live="polite" data-status></p>
+  <p class="small">Or email <a href={`mailto:${product.contact.email}`}>{product.contact.email}</a>{!enterprise && <> (put "Security" in the subject for vulnerability reports)</>}.</p>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>("form.contact-form").forEach((form) => {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>("[data-status]")!;
+      status.textContent = "Sending…";
+      try {
+        const res = await fetch(form.dataset.endpoint!, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        status.textContent = "Thanks, your message has been sent. We'll reply by email.";
+      } catch {
+        status.textContent = "The form isn't available right now. Please email us using the address below.";
+      }
+    });
+  });
+</script>

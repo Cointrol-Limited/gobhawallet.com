@@ -1,0 +1,88 @@
+---
+image: "/images/photos/quantum-portal.jpg"
+layout: ../../layouts/Article.astro
+title: "How Falcon signatures work: lattices, NIST and quantum computers | Gobha"
+description: "What Falcon is, why quantum computers threaten today's signatures, how lattices help, where NIST standardisation stands, and how Falcon-512 and 1024 compare."
+h1: "How does Falcon work?"
+name: "How Falcon works"
+section: Learn
+sectionHref: /learn/
+updated: "2026-12-30"
+answer: "Falcon is a digital signature scheme built on lattice problems, which no known quantum algorithm solves efficiently. NIST selected it for standardisation in 2022, but the standard based on it, FN-DSA, isn't published yet."
+---
+
+## Why do quantum computers threaten today's signatures?
+
+A digital signature proves that whoever holds a private key approved a transaction, without revealing the key. Most blockchain accounts use **ECDSA**, which relies on a problem ordinary computers can't solve in any useful time: working back from a public key to its private key on an elliptic curve.
+
+**Shor's algorithm**, run on a large enough quantum computer, would solve that problem. Someone could then work out your private key from your public key and sign as you. No computer that can do this is known to exist. NIST says such machines "may be years or decades away".
+
+**Post-quantum cryptography** means schemes that run on ordinary computers and phones but are designed to resist attack by quantum computers too.
+
+## What is a lattice, and how does Falcon use one?
+
+A **lattice** is a regular grid of points. In two dimensions it's easy to find the grid point nearest to any spot. In hundreds of dimensions it becomes extremely hard, unless you have a good description of the grid.
+
+- **Public key:** a description of the lattice that's good enough to check a signature, but not to make one.
+- **Private key:** a secret, much better description of the same lattice, called a trapdoor.
+- **Signing:** the message is hashed to a random-looking spot. The private key is used to find a lattice point close to it. The signature describes the short gap between the two.
+- **Checking:** anyone with the public key can confirm that the signature fits the message and that the gap really is short.
+
+Falcon uses a compact family called **NTRU lattices**, which keeps keys and signatures small. Its security rests on the short integer solution (SIS) problem over those lattices. No efficient way to solve it in general is known, even with a quantum computer. That's strong evidence, not proof: a better attack could still be found, as with any cryptography in use.
+
+## Is Falcon a NIST standard?
+
+**Not yet.** NIST, the US standards institute, runs a public, international process to choose post-quantum cryptography.
+
+- **2017:** Falcon is submitted to NIST.
+- **July 2022:** NIST selects Falcon for standardisation, alongside two other signature schemes. It cites confidence in Falcon's security, if implemented correctly, and its small keys and signatures.
+- **August 2024:** NIST publishes the standards based on those other two: ML-DSA (FIPS 204, also built on lattices) and SLH-DSA (FIPS 205, built on hash functions).
+- **September 2026:** NIST's team says the draft standard based on Falcon, called **FN-DSA** and due to be FIPS 206, will use fixed-point arithmetic instead of floating-point.
+- **October 2026:** NIST's transition report says that standard is still being developed.
+
+As of 30 December 2026, we found no published draft or final version of FIPS 206.
+
+**What this means for Gobha:** Gobha uses Falcon as it was submitted to NIST. The final FN-DSA standard could differ, so the two may not be compatible. Gobha's signatures are not FN-DSA because they use a different encoding/decoding mechanism but the signature verification is the same. Gobha isn't certified by NIST.
+
+## How do Falcon-512 and Falcon-1024 compare?
+
+The number is the lattice's dimension setting. A larger one is harder to attack, but makes bigger keys and signatures.
+
+| | Falcon-512 | Falcon-1024 |
+|---|---|---|
+| NIST security level aimed for | Level 1 | Level 5, the highest |
+| Meant to be at least as hard to break as | AES-128 | AES-256 |
+| Public key | 897 bytes | 1,793 bytes |
+| Signature, in Falcon's compact format | 666 bytes | 1,280 bytes |
+| Signature, as Gobha's contracts read it | 1,064 bytes | 2,088 bytes |
+| Network cost | Lower | Higher |
+
+Both are designed to resist quantum computers. Falcon-1024 leaves more room for attacks to improve, so we suggest it for holding larger amounts, and Falcon-512 for everyday spending. See [prices for each](/pricing/).
+
+## What are Falcon's strengths and trade-offs?
+
+**Strengths**
+
+- **Small for a post-quantum scheme.** A Falcon-512 signature is 666 bytes; ML-DSA's smallest is 2,420. Size matters on a blockchain, where data costs money.
+- **Quick to check.** Checking a signature is several times faster than making one, and checking is the part a blockchain has to do.
+
+**Trade-offs**
+
+- **Bigger than today's signatures.** An ECDSA signature is about 65 bytes, so post-quantum transactions cost more in network fees.
+- **Hard to implement well.** Signing uses delicate random sampling and floating-point arithmetic. Mistakes there could leak information about the private key. NIST's planned move to fixed-point arithmetic is meant to make signing easier to specify and test.
+- **Newer.** Lattice signatures have had less real-world use than ECDSA.
+
+## How does Gobha use Falcon?
+
+Your phone or tablet creates the Falcon key and signs each transaction. Your account is a smart contract, and it checks the Falcon signature on the blockchain before it does anything.
+
+Falcon protects your account's signature. It doesn't protect the networks themselves, other people's accounts, tokens and bridges, or an unlocked phone: see [what it doesn't protect](/post-quantum-wallet/). Gobha's contracts haven't had an independent security audit yet: see [what's been tested](/security/).
+
+## Sources
+
+- [Falcon's website and specification](https://falcon-sign.info/): design, sizes, speed and security levels
+- [NIST: Post-Quantum Cryptography project](https://csrc.nist.gov/projects/post-quantum-cryptography)
+- [NIST IR 8413](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf): why Falcon was selected, July 2022
+- [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final): transition to post-quantum standards, October 2026
+- [NIST's plan for FN-DSA](https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/7z-y5qp-W2Y), 28 September 2026
+- [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) and [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final)

@@ -1,0 +1,6 @@
+# The action bridge is loaded in a hidden frame by other agentic websites (agentic-web spec):
+# it must not send X-Frame-Options or frame-ancestors. It needs no CORS header.
+<IfModule mod_headers.c>
+  Header always unset X-Frame-Options
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.publicnode.com https://1rpc.io https://rpc.xrplevm.org https://rpc.testnet.xrplevm.org; object-src 'none'; base-uri 'self'"
+</IfModule>

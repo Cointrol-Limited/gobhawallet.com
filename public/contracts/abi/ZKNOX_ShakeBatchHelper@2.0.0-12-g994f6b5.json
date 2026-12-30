@@ -1,0 +1,31 @@
+[
+  {
+    "type": "function",
+    "name": "absorbAndSqueeze",
+    "inputs": [
+      {
+        "name": "input",
+        "type": "bytes",
+        "internalType": "bytes"
+      },
+      {
+        "name": "numBlocks",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "squeezed",
+        "type": "bytes",
+        "internalType": "bytes"
+      },
+      {
+        "name": "finalState",
+        "type": "uint64[25]",
+        "internalType": "uint64[25]"
+      }
+    ],
+    "stateMutability": "pure"
+  }
+]

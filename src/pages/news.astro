@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import news from "../data/news.json";
+const items = [...(news.items as any[])].sort((a, b) => b.date.localeCompare(a.date));
+// Only offer a filter for the types there are; with one type there's nothing to filter.
+const filters = [
+  { type: "article", label: "Articles" },
+  { type: "press", label: "Press releases" },
+  { type: "media", label: "In the media" },
+].filter((f) => items.some((i) => i.type === f.type));
+const day = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const more = (i: any) => i.type === "press" ? "Read the release" : `Read on ${i.source}`;
+---
+<Base image="/images/photos/circuit-board-layers.jpg" title="Gobha Wallet news and articles" description="Articles on post-quantum security, account abstraction and Ethereum from Paul Bark, with news from Gobha Wallet and Cointrol Limited." breadcrumbs={[{ name: "News", href: "/news/" }]}>
+  <div class="wrap prose">
+    <header class="page-head"><h1>News</h1></header>
+    <p>Articles by Paul Angus Bark on <a href="https://medium.com/@paulangusbark">Medium</a> and <a href="https://substack.com/@paulangusbark">Substack</a>.</p>
+    {filters.length > 1 && (
+      <p role="group" aria-label="Filter news" id="news-filters" hidden>
+        <button type="button" data-type="" aria-pressed="true">All</button>
+        {filters.map((f) => <button type="button" data-type={f.type} aria-pressed="false">{f.label}</button>)}
+      </p>
+    )}
+    {items.length === 0 && <p><em>Nothing here yet.</em></p>}
+    {items.map((i) => (
+      <article class="card" style="margin:1rem 0" data-type={i.type}>
+        <h2 style="margin-top:0;font-size:1.2rem"><a href={i.url}>{i.title}</a></h2>
+        <p class="small muted">{i.source} · <time datetime={i.date}>{day(i.date)}</time></p>
+        <p>{i.summary}</p>
+        <p><a href={i.url} aria-label={`${more(i)}: ${i.title}`}>{more(i)} →</a></p>
+      </article>
+    ))}
+  </div>
+</Base>
+<style>
+  #news-filters button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 0.3em 0.8em; margin-right: 0.4rem; cursor: pointer; }
+  #news-filters button[aria-pressed="true"] { font-weight: 700; border-color: currentColor; }
+</style>
+<script>
+  const bar = document.getElementById("news-filters");
+  if (bar) {
+    bar.hidden = false;
+    const buttons = [...bar.querySelectorAll<HTMLButtonElement>("button")];
+    for (const b of buttons) b.addEventListener("click", () => {
+      for (const o of buttons) o.setAttribute("aria-pressed", String(o === b));
+      for (const a of document.querySelectorAll<HTMLElement>("article[data-type]")) a.hidden = !!b.dataset.type && a.dataset.type !== b.dataset.type;
+    });
+  }
+</script>

@@ -1,0 +1,267 @@
+/* The Gov modal (src/components/GovModal.astro, public/agents/gov.js). Carries over the runtime
+   overrides from the old /assistant/ page stylesheet, sized to the dialog instead of the window. */
+
+/* ---- Title font ---- */
+/* Uncial Antiqua (SIL Open Font License, public/fonts/OFL-UncialAntiqua.txt): insular uncial
+   letters like those of the monks' Gaelic manuscripts. Self-hosted because the CSP allows fonts
+   from this site only. Latin, used only for the modal's title. */
+@font-face {
+  font-family: "Uncial Antiqua";
+  src: url("../fonts/uncial-antiqua-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- The dialog ---- */
+/* One size, centred below the site header, whether or not the settings are open. It opens
+   non-modally (gov.js), so the header's menu and light/dark toggle stay usable while it's open.
+   The owner's flat tartan (light in light mode, dark in dark mode), in two layers at one scale:
+   - the border is set on the bias at 36° (owner, 2026-12-17) in one sheet behind the whole
+     modal, so all four edges and the corners show the same diagonal sett;
+   - the panel inside runs the other way, at -72° like the page and cards, washed under the text
+     (95% ivory / 85% charcoal, measured for AA).
+   Each cloth is at 93% opacity, so the modal is 7% see-through; chat bubbles, fields and buttons
+   stay solid. */
+.gov {
+  --gov-border-cloth: url("/images/textures/tartan-light.svg") 0 0 / 140px 140px repeat;
+  --gov-cloth: url("/images/textures/tartan-light-bias.svg") 0 0 / 443px 443px repeat;
+  --gov-wash: rgb(248 248 245 / 95%);
+  /* The border's depth. */
+  --frame: 14px;
+  /* The bias angle of the border's sett (the panel, page and cards run at -72°). */
+  --gov-bias: 36deg;
+  /* Clears the sticky site header (64px plus its gold edge). */
+  --gov-top: 4.9rem;
+  position: fixed;
+  inset: var(--gov-top) 0 auto 0;
+  z-index: 40;
+  width: min(940px, calc(100vw - 2rem));
+  height: min(720px, calc(100dvh - var(--gov-top) - 1rem));
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--fg, #1a1a1a);
+  box-shadow: 0 18px 60px rgb(0 0 0 / 35%);
+  overflow: hidden;
+  isolation: isolate;
+}
+.gov:not([open]) { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .gov { --gov-border-cloth: url("/images/textures/tartan-dark.svg") 0 0 / 70px 70px repeat; --gov-cloth: url("/images/textures/tartan-dark-bias.svg") 0 0 / 221px 221px repeat; --gov-wash: rgb(26 26 26 / 85%); }
+}
+:root[data-theme="dark"] .gov { --gov-border-cloth: url("/images/textures/tartan-dark.svg") 0 0 / 70px 70px repeat; --gov-cloth: url("/images/textures/tartan-dark-bias.svg") 0 0 / 221px 221px repeat; --gov-wash: rgb(26 26 26 / 85%); }
+/* The bias-cut border: a sheet twice the modal's size, turned about its centre, so it covers the
+   modal at any size (the modal's half-diagonal is less than the sheet's half-height). */
+.gov::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  background: var(--gov-border-cloth);
+  transform: rotate(var(--gov-bias));
+  opacity: 0.93;
+}
+/* The rolled outer edge of the border. */
+.gov::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 35%), inset 0 0 6px 2px rgb(0 0 0 / 25%);
+}
+/* The panel inside the border: the cloth (::before) under the wash (::after), sunk slightly
+   below the border. */
+.gov-frame {
+  position: absolute;
+  inset: var(--frame);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 22%), 0 0 10px 2px rgb(0 0 0 / 28%);
+}
+.gov-frame::before,
+.gov-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+/* The panel's cloth is the same flat tartan at the border's scale, on the bias the other way:
+   the site's -71.57° tile (≈ -72°, 108° from the border; see materials.css), so the panel
+   matches the page and the cards. 443px / 221px = the border's 140px / 70px x sqrt(10). */
+.gov-frame::before { background: var(--gov-cloth); opacity: 0.93; }
+.gov-frame::after { background: var(--gov-wash); }
+
+.gov-head { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.8rem 0.6rem 1rem; border-bottom: 1px solid var(--border, #d9d9d4); }
+.gov-head { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+.gov-head img { width: 128px; height: 128px; flex: none; }
+.gov-name { flex: 1; min-width: 0; }
+.gov-name h2,
+.gov-kicker { margin: 0; font-family: "Uncial Antiqua", "Luminari", "Papyrus", serif; font-weight: 400; line-height: 1.1; letter-spacing: 0.01em; }
+/* "Welcome to" as a small heading on the top line, sharing it with the buttons; "Gobha Wallet"
+   large on its own line below, with the full width. */
+.gov-toprow { display: flex; align-items: center; gap: 0.5rem; }
+.gov-tools { display: flex; gap: 0.5rem; margin-left: auto; flex: none; }
+.gov-kicker { min-width: 0; font-size: clamp(1rem, 1.8vw, 1.3rem); color: var(--muted, #5a5a5a); }
+.gov-brand { display: block; font-size: clamp(1.9rem, 4.4vw, 3.2rem); }
+/* An illuminated initial, as in a manuscript: larger, in gold with an emerald shadow.
+   --accent-text is the gold that passes AA on this background in each mode. */
+.gov-brand::first-letter { font-size: 1.35em; color: var(--accent-text, #86651a); text-shadow: 1px 1px 0 #1f7a4f; }
+.gov-iconbtn { margin: 0; padding: 0.35rem 0.6rem; min-width: 2.25rem; min-height: 2.25rem; border: 1px solid var(--border, #d9d9d4); border-radius: 8px; background: var(--card, #fff); color: inherit; font-size: 1rem; line-height: 1; cursor: pointer; }
+.gov-iconbtn:hover { background: var(--bg, #f8f8f5); }
+.gov-iconbtn[aria-expanded="true"] { border-color: #1f7a4f; color: #1f7a4f; }
+.gov-btnlabel { font-size: 0.85rem; }
+#gov-close { font-size: 1.4rem; }
+
+.gov-welcome { padding: 0.75rem 1rem 0.25rem; }
+.gov-intro { margin: 0 0 0.4rem; }
+#gov-status { margin: 0 0 0.5rem; }
+.gov-suggest { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.4rem; }
+.gov-chip { margin: 0; padding: 0.3rem 0.7rem; border: 1px solid var(--border, #d9d9d4); border-radius: 999px; background: var(--bg, #f8f8f5); color: inherit; font-size: 0.85rem; cursor: pointer; }
+.gov-chip:hover { border-color: #1f7a4f; }
+/* Once the runtime is up, its first message says hello, so the static intro goes. The
+   suggestions stay throughout the chat (owner, 2026-12-29). */
+.gov.is-ready .gov-intro { display: none; }
+.gov.is-loading .gov-chip { cursor: progress; }
+
+/* The site's reading measure (p, li max-width) doesn't apply inside the modal: text uses the
+   full width available. */
+.gov p, .gov li { max-width: none; }
+.gov-privacy { margin: 0; padding: 0.45rem 1rem 0.6rem; font-size: 0.75rem; border-top: 1px solid var(--border, #d9d9d4); }
+
+/* ---- Layout of the runtime inside the dialog ---- */
+/* The chat fills the width; the settings panel, when open, sits on the right and takes its
+   space from the chat. */
+#agent-app.gov-app { flex: 1; min-height: 0; display: flex; flex-direction: row; }
+.gov-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+#agent-app .assistant-panels { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 0 0.75rem; }
+#agent-app [data-ns-slot="chat"] { min-height: 0; height: 100%; }
+#agent-app [data-ns-slot="chat"] > .ns-chat { min-height: 0; height: 100%; }
+/* The agents list and the developer trace live in this slot; show it only in developer mode. */
+#agent-app [data-ns-slot="agents"] { display: none; min-height: 0; overflow: auto; }
+#agent-app[data-dev="true"] .assistant-panels { grid-template-columns: minmax(0, 1fr) 280px; }
+#agent-app[data-dev="true"] [data-ns-slot="agents"] { display: block; }
+
+/* Settings panel. Closed, it isn't shown at all: the header's Settings button opens it, and the
+   runtime opens it itself when a key is needed. */
+.gov-settings { flex: 0 0 min(360px, 42%); min-height: 0; overflow: auto; border-left: 1px solid var(--border, #d9d9d4); background: transparent; }
+.gov-settings:not([open]) { display: none; }
+.gov-settings-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 0.75rem; background: color-mix(in srgb, var(--card, #fff) 93%, transparent); border-bottom: 1px solid var(--border, #d9d9d4); cursor: pointer; list-style: none; }
+.gov-settings-head::-webkit-details-marker { display: none; }
+.gov-settings-title { font-weight: 700; font-size: 0.95rem; }
+.gov-settings-close { padding: 0.25rem 0.6rem; border: 1px solid var(--border, #d9d9d4); border-radius: 8px; background: var(--card, #fff); font-size: 0.85rem; white-space: nowrap; }
+.gov-settings-head:hover .gov-settings-close { border-color: #1f7a4f; color: #1f7a4f; }
+.gov-settings [data-ns-slot="settings"] { padding: 0.25rem 0.5rem 0.75rem; }
+
+/* Scrolling to the end of the settings or the chat doesn't carry on into the page behind. */
+.gov-settings,
+#agent-app .ns-msgs { overscroll-behavior: contain; }
+
+/* If the runtime couldn't start there are no settings or chat, so don't offer them. */
+.gov.is-failed :is(.gov-settings, #gov-settings-toggle, .gov-suggest) { display: none; }
+
+/* ---- Phones: full screen (plan §6C.4) ---- */
+@media (max-width: 640px) {
+  .gov { --frame: 7px; --gov-top: 0px; width: 100vw; height: 100dvh; border-radius: 0; z-index: 50; }
+  .gov-head img { width: 64px; height: 64px; }
+  .gov-kicker { font-size: 0.85rem; }
+  .gov-brand { font-size: 1.5rem; }
+  /* The settings button is the gear alone; its label stays for screen readers. */
+  .gov-btnlabel { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .gov-iconbtn { padding: 0.35rem; }
+  /* The suggestions stay up, so keep them to one row that scrolls sideways. */
+  .gov-suggest { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.25rem; }
+  .gov-chip { flex: none; }
+  /* The Gov covers the page, so the page behind mustn't scroll. */
+  html:has(.gov[open]) { overflow: hidden; }
+  /* Settings take the chat's place while open, so there's room to scroll the form. */
+  .gov-settings { flex: 1 1 100%; border-left: 0; }
+  .gov.is-expanded:not(.is-failed) :is(.gov-main, .gov-privacy) { display: none; }
+  #agent-app[data-dev="true"] .assistant-panels { grid-template-columns: minmax(0, 1fr); }
+  #agent-app[data-dev="true"] [data-ns-slot="agents"] { display: none; }
+  #agent-app .ns-header { flex-wrap: nowrap; gap: 6px; }
+  #agent-app .ns-llmbadge, #agent-app .ns-devtoggle { font-size: 11px; white-space: nowrap; }
+}
+
+/* ---- Runtime theme (carried over from the old page) ---- */
+/* The modal header names the assistant: drop the runtime's own title and keep its status
+   badge and Developer button on one row at the right. */
+#agent-app .ns-title { display: none; }
+#agent-app .ns-header { justify-content: flex-end; padding: 4px 0.75rem 6px; flex-wrap: wrap; }
+/* Gobha palette (plan §5.4). White text sits on --ns-primary and --ns-accent: #1F7A4F is 5.0:1. */
+#agent-app {
+  --ns-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ns-bg: var(--card, #ffffff);
+  --ns-fg: var(--fg, #1a1a1a);
+  --ns-primary: #1f7a4f;
+  --ns-accent: #1f7a4f;
+  --ns-border: var(--border, #d9d9d4);
+  --ns-panelbg: var(--card, #ffffff);
+  --ns-msgbg: var(--bg, #f8f8f5);
+  --ns-muted: var(--muted, #5a5a5a);
+}
+/* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
+   --ns-bg, or bot replies lose their bubble. */
+/* The see-through panel: the runtime's own containers get no background; its message bubbles,
+   fields and buttons keep theirs (fields are made solid below). */
+#agent-app.gov-app,
+#agent-app .ns-chat,
+#agent-app .ns-agents,
+#agent-app .ns-inputbar { background: transparent; }
+#agent-app input:not([type="checkbox"]):not([type="radio"]),
+#agent-app textarea,
+#agent-app select { background-color: var(--card, #fff); color: var(--fg, #1a1a1a); }
+
+/* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+/* Site label rules add margins and bold text, and the inputs inside the labels inherit
+   the weight. */
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+/* Chat forms label radio groups with a legend, so site legend fonts would reach them. */
+#agent-app .ns-w-label { font-family: inherit; }
+/* Site label rules add margins to chat form fields and make their options bold. */
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+/* The runtime sizes radio and multi-choice options but not the checkbox label. */
+#agent-app .ns-w-toggle { font-size: 13px; }
+/* The runtime spaces its buttons with gap. A site's button margin pushes Send below the input. */
+#agent-app button { margin: 0; }
+/* Chat choices are buttons with a light background. A site's button color can hide their
+   titles. */
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+/* A site's button:hover background also reaches the runtime's plain buttons, behind
+   their dark text. Keep the runtime's own backgrounds. */
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+/* The runtime's message rule hides the partner consent card's own background, and its
+   Decline label then has too little contrast. */
+#agent-app .ns-consent { background: #fffbeb; }
+/* While a consent card waits, the status line above it already says "Contacting", though
+   nothing has been sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
+   let the consent card's buttons shrink and split their labels. */
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* On a phone the consent card is too narrow for its three buttons in one row, and
+   "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+/* The runtime adds its confirmation dialogs to <body>, outside #agent-app (they open above
+   the Gov). Site h2 rules reach the heading, and the two buttons touch. */
+body > dialog:not(.gov) h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog:not(.gov) button { margin-right: 8px; }

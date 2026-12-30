@@ -1,0 +1,6 @@
+---
+// Visible placeholder for a fact only the owner can supply (copy deck [OWNER]).
+interface Props { label?: string }
+const { label = "" } = Astro.props;
+---
+<mark class="todo" data-owner-placeholder>[OWNER{label ? `: ${label}` : ""}]</mark>

@@ -1,0 +1,41 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base image="/images/photos/circuit-board-dark-traces.jpg" title="The Gobha share format: QR codes and share files" description="What's inside a Gobha share: the cointrol://share/v1/ prefix, lz-string compression, the JSON for each of the seven types, size limits, and why shares aren't signed." breadcrumbs={[{ name: "Developers", href: "/developers/" }, { name: "Share format", href: "/developers/share-format/" }]}>
+  <div class="wrap prose">
+    <header class="page-head">
+      <h1>What's inside a Gobha share file or QR code?</h1>
+      <p class="lede">A Gobha share is a small JSON document, compressed and prefixed with <code>cointrol://share/v1/</code> for QR codes, or saved as a <code>.json</code> file. It adds a contact, profile, coin, contract or recovery set-up, fills in a transaction, or carries a purchase code. <strong>Shares aren't signed.</strong></p>
+    </header>
+    <h2>Encoding</h2>
+    <ul>
+      <li><strong>QR code or text:</strong> <code>cointrol://share/v1/</code> followed by the JSON compressed with lz-string's <code>compressToEncodedURIComponent</code>. QR codes use error correction level M and hold at most 2,300 characters.</li>
+      <li><strong>File:</strong> the same JSON, pretty-printed, named <code>cointrol-&lt;type&gt;-&lt;name&gt;-&lt;YYMMDDhhmm&gt;.json</code>. An older line-based text format starting <code>=== Cointrol Share v1 ===</code> is still read by the app.</li>
+      <li><strong>Limits:</strong> at most 10,000 characters compressed and 200,000 decompressed. Addresses are <code>0x</code> + 40 hex characters; chain IDs are positive integers.</li>
+    </ul>
+    <h2>Envelope</h2>
+    <pre class="card mono small" style="white-space:pre-wrap;overflow-wrap:anywhere">{`{ "v": 1, "t": "<type>", "data": { … }, "meta": { "createdAt"?: number, "source"?: string, "note"?: string } }`}</pre>
+    <p><code>meta.source</code> and <code>meta.note</code> are free text written by whoever made the share. They prove nothing.</p>
+    <h2>Types</h2>
+    <div class="table-wrap"><table class="types">
+      <thead><tr><th><code>t</code></th><th><code>data</code></th><th>What the app does</th></tr></thead>
+      <tbody>
+        <tr><td><code>contact</code></td><td><code>name</code>, <code>surname?</code>, <code>wallets?[]</code> of <code>{`{ chainId, address, name? }`}</code></td><td>Review screen: new contact, or merge with one matched by name or address</td></tr>
+        <tr><td><code>profile</code></td><td><code>name</code>, <code>wallets[]</code> (at least one)</td><td>As contact: a person sharing their own accounts</td></tr>
+        <tr><td><code>coin</code></td><td><code>name</code>, <code>symbol</code>, <code>decimals</code>, <code>chainId</code>, <code>address</code>, <code>type</code></td><td>Adds a token. <code>NATIVE</code> is refused</td></tr>
+        <tr><td><code>contract</code></td><td><code>name</code>, <code>address</code>, <code>chainId</code>, <code>metadata.abi?</code> and other keys, <code>abiOmitted?</code></td><td>Adds a contract whose functions can be called</td></tr>
+        <tr><td><code>recovery</code></td><td><code>name</code> (account address), <code>chainId</code>, <code>recoverableAddress</code>, <code>paymaster?</code>, <code>threshold</code>, <code>status</code>, <code>participants[]</code></td><td>Pre-fills the create-recovery form</td></tr>
+        <tr><td><code>txrequest</code></td><td><code>type</code> (transfer / contract), <code>chainId</code>, <code>sender?</code>, <code>coinAddress?</code>, <code>coinSymbol?</code>, <code>coinDecimals?</code>, <code>contractAddress?</code>, <code>contractName?</code>, <code>functionName?</code>, <code>args?</code>, <code>payableValue?</code></td><td>Pre-fills a transaction for the user to sign</td></tr>
+        <tr><td><code>entitlement</code></td><td><code>token</code>, <code>tokenHash</code>, <code>productId</code>, <code>productType</code>, <code>accountType?</code>, <code>falconLevel?</code>, <code>domainId</code>, <code>email?</code>, <code>status</code>, <code>createdAt</code></td><td>Redeems a purchase. The code works like cash</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Inspect one</h2>
+    <p>Paste a share into the search box at the top of this page. It's decoded in your browser and checked for known tricks. <a href="/learn/shared-files-and-qr-codes/">What the checks look for →</a></p>
+    <p class="small muted">This description was written for this site. The site's decoder is an independent implementation (Apache-2.0) in the site's repository.</p>
+  </div>
+</Base>
+<style>
+  .types th:first-child, .types td:first-child { white-space: nowrap; }
+  .types td:first-child code { overflow-wrap: normal; }
+  .types th:nth-child(2) { width: 45%; }
+</style>

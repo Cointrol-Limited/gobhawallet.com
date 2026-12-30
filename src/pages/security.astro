@@ -1,0 +1,34 @@
+---
+import Base from "../layouts/Base.astro";
+import Signature from "../components/diagrams/Signature.astro";
+import VerifyPanel from "../islands/VerifyPanel.tsx";
+import { product } from "../lib/site";
+---
+<Base image="/images/photos/padlock-coin.jpg" title="How Gobha Wallet protects your keys, and how to verify it" description="Where Gobha keeps your keys, how Falcon signatures are checked on-chain, the contract addresses on every network, and how to report a vulnerability." breadcrumbs={[{ name: "Security", href: "/security/" }]}>
+  <div class="wrap prose">
+    <header class="page-head">
+      <h1>How does Gobha protect keys and transactions?</h1>
+      <p class="lede">Your signing keys are created and kept on your own device, protected by its secure storage and your biometrics. Every transaction is signed on the device with Falcon and checked by your account's smart contract on-chain. You can verify the contracts yourself.</p>
+    </header>
+    <h2>Where your keys live</h2>
+    <ul>
+      <li>Created on your device; never sent to Cointrol or anyone else.</li>
+      <li>Stored in the device's secure storage and unlocked with your biometrics. </li>
+      <li>No seed phrase. Recovery works through recovery contracts and your other devices.</li>
+    </ul>
+    <h2>How a transaction is checked</h2>
+    <Signature />
+    <h2>Check it yourself</h2>
+    <p>This checks, live from public blockchain nodes, that each of Gobha's published contracts is deployed at its address. The full list, with ABIs and explorer links, is on <a href="/developers/">Developers</a>.</p>
+    <VerifyPanel client:visible />
+    <h2>What's been tested, and what hasn't</h2>
+    <p><strong>Gobha's smart contracts have not had an independent security audit yet.</strong> They have been reviewed internally several times.</p>
+    <ul>
+      <li><strong>Test coverage:</strong> the automated tests run 96% of the code lines and 89% of the decision branches in the contracts deployed on-chain (the Falcon verifiers and helpers, account factories, accounts, recovery, paymasters and payment gateway). Measured with <code>forge coverage</code> on the deployed code, December 2026.</li>
+      <li><strong>Falcon checked against reference code:</strong> the on-chain Falcon and hashing code is tested against reference implementations so its outputs match, including tests with randomly generated inputs.</li>
+      <li><strong>Tested on testnets first:</strong> the contracts ran on public testnets before going to mainnet.</li>
+    </ul>
+    <h2>Report a vulnerability</h2>
+    <p>Email <a href={`mailto:${product.contact.email}?subject=Security`}>{product.contact.email}</a> with "Security" in the subject. See <a href="/.well-known/security.txt">security.txt</a>. Please don't disclose publicly until we've had a chance to fix it.</p>
+  </div>
+</Base>

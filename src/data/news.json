@@ -1,0 +1,152 @@
+{
+  "note": "Articles are added from the Medium and Substack feeds by scripts/fetch-news.mjs (npm run news). Add press releases (type: press) and coverage (type: media) by hand. URLs in exclude are never imported.",
+  "feeds": [
+    {
+      "source": "Medium",
+      "url": "https://medium.com/feed/@paulangusbark"
+    },
+    {
+      "source": "Substack",
+      "url": "https://paulangusbark.substack.com/feed"
+    }
+  ],
+  "exclude": [],
+  "items": [
+    {
+      "type": "article",
+      "source": "Substack",
+      "title": "Immutable Obsolescence",
+      "date": "2026-11-18",
+      "url": "https://paulangusbark.substack.com/p/immutable-obsolescence",
+      "summary": "One of the key tenets of blockchain technology is the immutability of transactions. This immutability extends to contracts too since a transaction is required to create one."
+    },
+    {
+      "type": "article",
+      "source": "Substack",
+      "title": "The Argument about Hash-based Versus Lattice-based in Ethereum",
+      "date": "2026-10-29",
+      "url": "https://paulangusbark.substack.com/p/the-argument-about-hash-based-versus",
+      "summary": "If you follow crypto twitter, then you will be aware of ongoing arguments about which post quantum cryptography (PQC) should be used in Ethereum and blockchains in general."
+    },
+    {
+      "type": "article",
+      "source": "Substack",
+      "title": "Gas Consumption in Ethereum",
+      "date": "2026-10-23",
+      "url": "https://paulangusbark.substack.com/p/gas-consumption-in-ethereum",
+      "summary": "If you have ever made a stablecoin payment or swapped one coin for another, then you have used a smart contract. Smart contracts are the core of how business logic is managed on blockchains."
+    },
+    {
+      "type": "article",
+      "source": "Substack",
+      "title": "Crypto Agility",
+      "date": "2026-10-12",
+      "url": "https://paulangusbark.substack.com/p/crypto-agility",
+      "summary": "All cryptography has a shelf life. Elliptic curve cryptography has been the gold standard for 40 years but its time may soon be up."
+    },
+    {
+      "type": "article",
+      "source": "Substack",
+      "title": "Native Account Abstraction",
+      "date": "2026-10-06",
+      "url": "https://paulangusbark.substack.com/p/native-account-abstraction",
+      "summary": "I wrote previously about account abstraction and what it entails but I fell short of defining and explaining native account abstraction."
+    },
+    {
+      "type": "article",
+      "source": "Substack",
+      "title": "What is Account Abstraction?",
+      "date": "2026-09-30",
+      "url": "https://paulangusbark.substack.com/p/what-is-account-abstraction",
+      "summary": "There are two types of accounts in Ethereum, contract accounts and externally owned accounts (EOAs)."
+    },
+    {
+      "type": "article",
+      "source": "Substack",
+      "title": "Ethereum has already won the blockchain wars",
+      "date": "2026-09-27",
+      "url": "https://paulangusbark.substack.com/p/ethereum-has-already-won-the-blockchain",
+      "summary": "I know that my title has upset a lot of bitcoin maximalists but to me there is no competition when it comes to blockchain technology."
+    },
+    {
+      "type": "article",
+      "source": "Medium",
+      "title": "Introducing ERC-8313: Protocol Interaction Manifests",
+      "date": "2026-06-30",
+      "url": "https://medium.com/coinmonks/introducing-erc-8313-protocol-interaction-manifests-1ef8bfc63040",
+      "summary": "Using smart contracts is not an easy task for some protocols. Sometimes a DeFi protocol will consist of multiple smart contracts that have dependencies on each other."
+    },
+    {
+      "type": "article",
+      "source": "Medium",
+      "title": "Lessons Learned after Building with Account Abstraction",
+      "date": "2026-06-23",
+      "url": "https://medium.com/coinmonks/lessons-learned-after-building-with-account-abstraction-b349b81eb91c",
+      "summary": "When I set out to create a new wallet last year, I had no idea what I was in for. I had worked in the blockchain industry in London for seven years."
+    },
+    {
+      "type": "article",
+      "source": "Medium",
+      "title": "Is It Privacy Without Anonymity?",
+      "date": "2026-06-16",
+      "url": "https://medium.com/coinmonks/is-it-privacy-without-anonymity-d5486a7b70df",
+      "summary": "Privacy and anonymity are not the same thing. Privacy is when your information is protected. Anonymity is when your identity is protected. You bank details may be kept private but your bank still knows your identity."
+    },
+    {
+      "type": "article",
+      "source": "Medium",
+      "title": "Artificial Intelligence and Bitcoin are Competing for the Same Resources",
+      "date": "2026-06-09",
+      "url": "https://medium.com/coinmonks/artificial-intelligence-and-bitcoin-are-competing-for-the-same-resources-71387e8e4612",
+      "summary": "Artificial intelligence (“AI”) and Bitcoin are arguably two of the most transformative technologies of this century. AI is like having your own assistant who can be an expert in just about any subject."
+    },
+    {
+      "type": "article",
+      "source": "Medium",
+      "title": "Using Segmented Shards to Scale Ethereum",
+      "date": "2026-06-02",
+      "url": "https://medium.com/coinmonks/using-segmented-shards-to-scale-ethereum-2fbc9a0ae930",
+      "summary": "Years ago, when Ethereum was still using the proof of work consensus mechanism, the roadmap included scaling through layer two blockchains and eventually sharding."
+    },
+    {
+      "type": "article",
+      "source": "Medium",
+      "title": "Mainstream Adoption Requires Lower Fees",
+      "date": "2026-05-26",
+      "url": "https://medium.com/coinmonks/mainstream-adoption-requires-lower-fees-9cc0b5a13d30",
+      "summary": "When Bitcoin was first introduced, it was presented as a peer to peer payments system without censorship. It was famously introduced just as the banking crisis was unfolding and large banks were deemed to big to fail."
+    },
+    {
+      "type": "article",
+      "source": "Medium",
+      "title": "The Space Between Security and Fraud",
+      "date": "2026-05-19",
+      "url": "https://medium.com/coinmonks/the-space-between-security-and-fraud-bdf05fd469ce",
+      "summary": "If you hold wealth, whether in a bank account, a wallet, or as shares, there are a lot of bad people who want to take that wealth for themselves."
+    },
+    {
+      "type": "article",
+      "source": "Medium",
+      "title": "How Change is Managed with Ethereum",
+      "date": "2026-05-12",
+      "url": "https://medium.com/coinmonks/how-change-is-managed-with-ethereum-6fdf12f440b3",
+      "summary": "There is no central authority that controls Ethereum. Its very nature is decentralisation which is also one of its core values. No single company controls Ethereum."
+    },
+    {
+      "type": "article",
+      "source": "Medium",
+      "title": "How to Vibe Code like a Product Manager",
+      "date": "2026-05-05",
+      "url": "https://medium.com/@paulangusbark/how-to-vibe-code-like-a-product-manager-65d2384de096",
+      "summary": "There is more to building an application than writing software code. Artificial intelligence has certainly made it easier to write software, but it needs to be coached to produce something that is sustainable."
+    },
+    {
+      "type": "article",
+      "source": "Medium",
+      "title": "Decentralised Finance Needs to Evolve to Survive",
+      "date": "2026-04-28",
+      "url": "https://medium.com/@paulangusbark/decentralised-finance-needs-to-evolve-to-survive-03461f5d5371",
+      "summary": "April has certainly not been kind to decentralised finance (“DeFi”). Billions of dollars worth of assets left AAVE because of $290 million in bad debt."
+    }
+  ]
+}

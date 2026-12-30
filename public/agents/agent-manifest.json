@@ -1,0 +1,94 @@
+{
+  "brand": "Gov",
+  "networks": [
+    {
+      "name": "gobha_guide",
+      "front_man": "gobha_guide",
+      "hocon": "./gobha_guide.network.json",
+      "description": "Ask about Gobha Wallet, check an address before you pay on a network, or verify Gobha's contracts live on-chain.",
+      "tags": [
+        "agentified-website",
+        "wallet",
+        "post-quantum",
+        "address-safety",
+        "on-chain-verification"
+      ],
+      "sample_queries": [
+        "What is Gobha Wallet and which networks does it support?",
+        "Is 0x96515989861cfb487d0d153696527F14b9C10E38 safe to send USDC to on Base?",
+        "Prove Gobha's contracts on Arbitrum are what the site says.",
+        "I sent ETH to my Gobha address on Optimism. What now?",
+        "Can I get a refund on an account I bought?",
+        "Please send 50 USDC from my wallet to my friend."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://ai.gobhawallet.com/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other sites may run this network through the bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "gobha_guide",
+    "front_man": "gobha_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1F7A4F"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "gobha_guide",
+        "front_man": "gobha_guide",
+        "aliases": [
+          "gobha_guide",
+          "gobha",
+          "ask_gobha"
+        ],
+        "url": "gobha_guide"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_facts",
+      "search_site",
+      "search_legal",
+      "lookup_transaction",
+      "read_token_metadata",
+      "address_check",
+      "inspect_account",
+      "get_networks",
+      "verify_contracts",
+      "get_sponsored_caps",
+      "read_contract",
+      "inspect_share"
+    ]
+  }
+}

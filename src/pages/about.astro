@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import Owner from "../components/Owner.astro";
+import { product } from "../lib/site";
+---
+<Base image="/images/photos/anvil-with-celtic-knotwork.jpg" title="About Gobha Wallet and Cointrol Limited" description="Gobha Wallet is made by Cointrol Limited, a UK company. Who we are, and where the name comes from." breadcrumbs={[{ name: "About", href: "/about/" }]}>
+  <div class="wrap prose">
+    <header class="page-head">
+      <img src="/images/brand/cointrol-logo.svg" alt="Cointrol Limited logo" width="88" height="88" style="float:right;margin:0 0 1rem 1rem" />
+      <h1>Who makes Gobha?</h1>
+      <p class="lede">Gobha Wallet is made by <strong>{product.company.name}</strong>, a UK company (number {product.company.number}).</p>
+      <p/>
+      <p>Cointrol Limited was founded by Paul Angus Bark in 2025 with the purpose of building wallets with a better user experience.  Paul has 20 years of expereince with software development including over 10 years in SWIFT payments and 8 years in the blockchain industry.</p>
+    </header>
+    <h2>The name</h2>
+    <p><em>Gobha</em> (pronounced <i>go va</i>) is Scottish Gaelic for blacksmith: someone who makes strong, practical tools.</p>
+    <h2>Company details</h2>
+    <p>{product.company.name}, registered in {product.company.jurisdiction}, company number {product.company.number}. Registered office: {product.company.registeredOffice ?? <Owner label="address" />}. Email <a href={`mailto:${product.contact.email}`}>{product.contact.email}</a>.</p>
+    <SocialLinks detailed />
+  </div>
+</Base>

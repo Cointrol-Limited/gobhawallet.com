@@ -1,0 +1,20 @@
+---
+import Defs from "./Defs.astro";
+---
+<figure class="diagram">
+  <svg viewBox="0 0 680 150" role="img" aria-labelledby="pm-t pm-d">
+    <title id="pm-t">How a stablecoin payment works</title>
+    <desc id="pm-d">The customer's wallet sends a stablecoin over the network you agreed to your Gobha receiving account, where it is confirmed. You pay nothing to receive.</desc>
+    <Defs />
+    {[["Customer's wallet", 10, "sends USDC"], ["Network", 240, "e.g. Base"], ["Your Gobha account", 470, "confirmed · free to receive"]].map(([t, x, s], i) => (
+      <g>
+        <rect class={`node${i === 2 ? " main" : ""}`} x={x} y="40" width="200" height="66" rx="8" />
+        <text x={Number(x) + 100} y="68" text-anchor="middle" font-weight="700">{t}</text>
+        <text x={Number(x) + 100} y="90" text-anchor="middle" font-size="13">{s}</text>
+      </g>
+    ))}
+    <path class="edge" d="M212 73 L236 73" />
+    <path class="edge" d="M442 73 L466 73" />
+  </svg>
+  <figcaption>No card processor and no settlement wait. Confirmation usually takes seconds to minutes, depending on the network.</figcaption>
+</figure>

@@ -1,0 +1,78 @@
+---
+import Base from "../layouts/Base.astro";
+import DownloadBlock from "../components/DownloadBlock.astro";
+import { product } from "../lib/site";
+---
+<Base image="/images/photos/blacksmith-at-the-anvil.jpg"
+  title="Gobha Wallet: post-quantum self-custody crypto wallet"
+  description="Hold and send crypto and stablecoins on seven networks, with Falcon post-quantum signatures, keys on your own devices and recovery without a seed phrase."
+>
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">Gobha Wallet</p>
+      <h1>Your money, your devices, post-quantum signatures</h1>
+      <p class="lede">
+        Gobha Wallet is a self-custody crypto wallet that signs every transaction with Falcon post-quantum digital
+        signatures. You hold the keys on your own devices; nobody else can move your funds.
+      </p>
+      <DownloadBlock compact />
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="audience" aria-label="Who Gobha is for">
+      <article class="card">
+        <p class="eyebrow">Individuals</p>
+        <h2 style="margin-top:0;font-size:1.35rem">For you and your family</h2>
+        <p>Keep control of your crypto, share allowances with family, and recover lost accounts with help from your other devices.</p>
+        <a class="more" href="/individuals/">See plans for individuals →</a>
+      </article>
+      <article class="card feature">
+        <p class="eyebrow">Small business</p>
+        <h2 style="margin-top:0;font-size:1.5rem">Run your own business accounts</h2>
+        <p>Accept stablecoin payments without paying receiver fees, set budgets for teams, and keep control with several devices instead of one password.</p>
+        <a class="more" href="/business/">See business set-ups →</a>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Enterprise</p>
+        <h2 style="margin-top:0;font-size:1.35rem">For companies and institutions</h2>
+        <p>Post-quantum accounts at scale, on Cointrol's infrastructure or your own.</p>
+        <a class="more" href="/enterprise/">Talk to us →</a>
+      </article>
+    </section>
+
+    <p class="small muted prose">{product.canonicalDescription}</p>
+
+    <hr class="knot" />
+
+    <div class="cards">
+      <section class="card">
+        <h2 style="margin-top:0;font-size:1.25rem">Getting paid in stablecoins</h2>
+        <p>Stablecoins are tokens designed to keep a steady value, usually one US dollar. Customers can pay you directly from their wallet, any day, at any hour, and receiving these coins costs you nothing.</p>
+        <a href="/stablecoin-payments/">How stablecoin payments work →</a>
+      </section>
+      <section class="card">
+        <h2 style="margin-top:0;font-size:1.25rem">Why post-quantum signatures matter</h2>
+        <p>Most crypto wallets prove you own your funds with a type of signature that a large enough quantum computer could forge. Gobha uses Falcon, a signature scheme selected by NIST for post-quantum standardisation, so your account's signatures don't depend on that older maths.</p>
+        <a href="/post-quantum-wallet/">What Falcon protects, and what it doesn't →</a>
+      </section>
+      <section class="card">
+        <h2 style="margin-top:0;font-size:1.25rem">Choosing a network</h2>
+        <p>Gobha works on seven networks. The sender and the receiver must use the same one, and fees and speed differ between them.</p>
+        <a href="/learn/choosing-a-network/">How to choose a network →</a>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="ask-h" style="margin-top:2rem">
+      <h2 id="ask-h" style="margin-top:0">Ask the Gov</h2>
+      <p>The Gov is Gobha's assistant. Ask it anything about Gobha, or paste an address to check it's safe to pay on a network.</p>
+      <p><a class="btn" href="/?ask" data-gov-q="">Ask the Gov</a></p>
+      <p class="small">Suggested:
+        <a href="/?ask&q=What%20is%20Gobha%3F" data-gov-q="What is Gobha?">What is Gobha?</a> ·
+        <a href="/?ask&q=Is%20this%20address%20safe%20to%20pay%20on%20Base%3F" data-gov-q="Is this address safe to pay on Base?">Is this address safe to pay on Base?</a> ·
+        <a href="/?ask&q=I%20sent%20crypto%20on%20the%20wrong%20network" data-gov-q="I sent crypto on the wrong network">I sent crypto on the wrong network</a> ·
+        <a href="/?ask&q=How%20does%20recovery%20work%3F" data-gov-q="How does recovery work?">How does recovery work?</a>
+      </p>
+    </section>
+  </div>
+</Base>
