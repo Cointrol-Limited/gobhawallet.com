@@ -7,7 +7,7 @@ h1: "How does Falcon work?"
 name: "How Falcon works"
 section: Learn
 sectionHref: /learn/
-updated: "2026-12-30"
+updated: "2027-01-02"
 answer: "Falcon is a digital signature scheme built on lattice problems, which no known quantum algorithm solves efficiently. NIST selected it for standardisation in 2022, but the standard based on it, FN-DSA, isn't published yet."
 ---
 
@@ -52,7 +52,8 @@ The number is the lattice's dimension setting. A larger one is harder to attack,
 |---|---|---|
 | NIST security level aimed for | Level 1 | Level 5, the highest |
 | Meant to be at least as hard to break as | AES-128 | AES-256 |
-| Public key | 897 bytes | 1,793 bytes |
+| Public key, in Falcon's standard encoding | 897 bytes | 1,793 bytes |
+| Public key, as Gobha's contracts store it | 1,026 bytes | 2,050 bytes |
 | Signature, in Falcon's compact format | 666 bytes | 1,280 bytes |
 | Signature, as Gobha's contracts read it | 1,064 bytes | 2,088 bytes |
 | Network cost | Lower | Higher |

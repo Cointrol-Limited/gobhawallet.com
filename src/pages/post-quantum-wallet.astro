@@ -7,7 +7,8 @@ const f = product.falcon;
   <div class="wrap prose">
     <header class="page-head">
       <h1>Which wallets use post-quantum cryptography?</h1>
-      <p class="lede">Gobha Wallet signs every transaction with <strong>Falcon</strong>, a post-quantum digital signature scheme. Your account's smart contract checks a Falcon signature before it does anything.</p>
+      <p class="lede">Gobha Wallet signs every transaction with <strong>Falcon</strong>, a post-quantum digital signature scheme. Your account's smart contract checks a Falcon signature before it makes a payment.</p>
+      <p>Recovery works differently: if you lose a device, accounts you chose beforehand confirm your new key. <a href="/features/recovery/">How recovery works →</a></p>
     </header>
     <h2>What problem does it solve?</h2>
     <p>Most wallets prove ownership with ECDSA signatures. A sufficiently large quantum computer could work out an ECDSA private key from its public key and sign in your place. Nobody can say when, or whether, such a computer will exist. Falcon is designed to resist that attack.</p>
@@ -16,10 +17,11 @@ const f = product.falcon;
       <thead><tr><th></th><th>Falcon-512</th><th>Falcon-1024</th></tr></thead>
       <tbody>
         <tr><th scope="row">Security level</th><td>NIST level {f["512"].nistLevel}</td><td>NIST level {f["1024"].nistLevel} (the highest)</td></tr>
-        <tr><th scope="row">Public key</th><td>{f["512"].publicKeyBytes} bytes</td><td>{f["1024"].publicKeyBytes.toLocaleString("en-GB")} bytes</td></tr>
+        <tr><th scope="row">Public key, in Falcon's standard encoding</th><td>{f["512"].publicKeyBytes} bytes</td><td>{f["1024"].publicKeyBytes.toLocaleString("en-GB")} bytes</td></tr>
         <tr><th scope="row">Good for</th><td>Everyday spending</td><td>Holding larger amounts</td></tr>
       </tbody>
     </table></div>
+    <p class="small muted">Gobha's contracts store public keys in a larger format: 1,026 bytes for Falcon-512 and 2,050 bytes for Falcon-1024. <a href="/developers/">Details for developers</a></p>
     <h2>What it doesn't protect</h2>
     <ul>
       <li><strong>The networks themselves.</strong> The chains still rely on elliptic-curve cryptography: ECDSA for ordinary accounts, and BLS signatures for Ethereum's validators.</li>

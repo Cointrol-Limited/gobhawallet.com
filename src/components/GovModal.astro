@@ -5,7 +5,7 @@
 // <details> around the settings slot as its "AI model settings" disclosure, which widens the modal.
 const suggestions = [
   "What is Gobha?",
-  "Is this address safe to pay on Base?",
+  "Does this address have an account on Base?",
   "I sent crypto on the wrong network",
   "How does recovery work?",
 ];
@@ -30,7 +30,7 @@ const suggestions = [
     <div id="agent-app" class="gov-app" data-nsdeploy-ui data-network="gobha_guide">
       <div class="gov-main">
         <section class="gov-welcome" aria-label="Welcome">
-          <p class="gov-intro">Hi, I'm the Gov, Gobha's assistant. Ask me anything about Gobha, or paste an address to check it's safe to pay on a network.</p>
+          <p class="gov-intro">Hi, I'm the Gov, Gobha's assistant. Ask me anything about Gobha, or paste an address to check the account exists on a network before you pay.</p>
           <p id="gov-status" class="small muted" role="status">The Gov is an AI assistant. It can make mistakes, and it gives information, not financial advice. Never share keys or recovery details.</p>
           <div class="gov-suggest" aria-label="Suggested questions">
             {suggestions.map((q) => <button type="button" class="gov-chip" data-q={q}>{q}</button>)}

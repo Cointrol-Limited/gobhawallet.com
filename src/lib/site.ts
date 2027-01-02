@@ -51,7 +51,10 @@ export function appLd() {
     installUrl: installUrls,
     sameAs: installUrls,
     publisher: { "@id": `${product.siteUrl}/#org` },
-    offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
+    offers: {
+      "@type": "Offer", name: "App download", price: "0", priceCurrency: "GBP", url: `${product.siteUrl}/pricing/`,
+      description: "Downloading the app is free. Creating an account on a network is a separate, one-off purchase.",
+    },
   };
 }
 

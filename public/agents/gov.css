@@ -197,6 +197,9 @@
 /* The modal header names the assistant: drop the runtime's own title and keep its status
    badge and Developer button on one row at the right. */
 #agent-app .ns-title { display: none; }
+/* No Developer button for visitors. ?dev=1 still opens the trace (the spec recommends one), and the
+   button then shows so it can be turned off. */
+#agent-app:not([data-dev="true"]) .ns-devtoggle { display: none; }
 #agent-app .ns-header { justify-content: flex-end; padding: 4px 0.75rem 6px; flex-wrap: wrap; }
 /* Gobha palette (plan §5.4). White text sits on --ns-primary and --ns-accent: #1F7A4F is 5.0:1. */
 #agent-app {

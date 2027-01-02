@@ -8,6 +8,7 @@
 //     it is open is kept per tab in sessionStorage (no cookies), so a refresh or a link followed
 //     from a reply keeps it as it was;
 //   - with ?ask in the address (the old /assistant/ redirects to /?ask), filling the box from &q=;
+//   - not in a tab opened by a link in the Gov: those links carry ?gov=closed (owner, 2027-01-02);
 //   - when an OpenRouter or Otari sign-in started in this tab comes back. The runtime finishes
 //     the sign-in only inside boot(), and the provider returns to whichever page it began on.
 
@@ -23,6 +24,9 @@ export class Gov {
 
   /** "1" while the Gov is open, "0" once closed; missing on the first page of a visit. */
   static OPEN = "gov-open";
+
+  /** Address parameter that keeps the Gov closed in a tab opened from one of its links. */
+  static MARK = "gov";
 
   /** sessionStorage items the runtime's connect flows keep while a sign-in is away. */
   static PENDING = ["nsweb-openrouter-pending", "nsweb-otari-pending"];
@@ -82,6 +86,14 @@ export class Gov {
       Gov.open({ q: link.dataset.govQ });
     });
 
+    // Before the link is followed by any route: click, middle click, long press or keyboard.
+    for (const type of ["pointerdown", "click"]) {
+      Gov.dialog.addEventListener(type, (event) => {
+        const link = event.target.closest?.('a[target="_blank"]');
+        if (link) link.href = Gov.closedHref(link.href, location.origin);
+      }, true);
+    }
+
     const params = new URLSearchParams(location.search);
     const returning = Gov.isSignInReply(params) || Gov.PENDING.some((item) => Gov.read(item));
     if (returning) {
@@ -90,6 +102,10 @@ export class Gov {
       const q = params.get("q");
       Gov.cleanAddress(params);
       Gov.open({ q });
+    } else if (params.get(Gov.MARK) === "closed") {
+      // The Gov is already open in the tab this link came from: stay closed here, without the toast.
+      Gov.write(Gov.OPEN, "0");
+      Gov.cleanAddress(params);
     } else if (Gov.read(Gov.OPEN) !== "0") {
       Gov.open();
     } else {
@@ -324,10 +340,21 @@ export class Gov {
     input.focus();
   }
 
-  /** Drop ?ask and &q from the address, so a reload doesn't reopen and refill the box. */
+  /** A link's address with the mark that keeps the Gov closed there. Other sites' links, and links
+   * that ask for the Gov, are returned as they are. */
+  static closedHref(href, origin) {
+    let url;
+    try { url = new URL(href); } catch { return href; }
+    if (url.origin !== origin || url.searchParams.has("ask")) return href;
+    url.searchParams.set(Gov.MARK, "closed");
+    return url.href;
+  }
+
+  /** Drop the Gov's own parameters from the address, so a reload doesn't reopen and refill the box. */
   static cleanAddress(params) {
     params.delete("ask");
     params.delete("q");
+    params.delete(Gov.MARK);
     const qs = params.toString();
     try { history.replaceState(null, "", location.pathname + (qs ? `?${qs}` : "") + location.hash); } catch {}
   }
