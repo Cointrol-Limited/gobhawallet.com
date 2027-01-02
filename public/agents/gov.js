@@ -12,6 +12,7 @@
 //     the sign-in only inside boot(), and the provider returns to whichever page it began on.
 
 import { Gateway } from "./gateway.js";
+import { Guard } from "./guard.js";
 
 export class Gov {
   static GREETING = "Hello! I'm the Gov. I can answer questions about Gobha Wallet from this site's pages, check an address before you pay on a network, explain a Gobha share someone sent you, and verify Gobha's contracts live on-chain. I never ask for keys or recovery details.";
@@ -168,6 +169,7 @@ export class Gov {
       await Gov.prepareOpenRouter();
       const lostSignIn = Gov.recoverSignIn();
       await Gov.repairSetup();
+      await Gov.guard(siteBase);
       const booted = await boot("#agent-app", {
         originUrl: siteBase,
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
@@ -203,6 +205,16 @@ export class Gov {
     if (!engine.publisherFundedLLM) return;
     const notice = await gateway.notice();
     if (notice) Gov.say(notice);
+  }
+
+  /** Have the page look things up before the model answers, and check what it says (guard.js). */
+  static async guard(siteBase) {
+    const { LlmClient } = await import("./runtime/llm.js");
+    const { registerActions } = await import("./site-actions.js");
+    const tools = {};
+    await registerActions({ register: (action) => { tools[action.name] = action.execute; } });
+    const pages = fetch(new URL("site-index.json", siteBase)).then((r) => r.json()).then((index) => index.map((s) => s.url)).catch(() => []);
+    Guard.install(LlmClient, { tools, pages });
   }
 
   /** Whether the address is a provider's reply to a sign-in. */
